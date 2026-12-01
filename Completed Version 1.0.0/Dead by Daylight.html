@@ -124,7 +124,7 @@
           </ul>
         </li>
       </ul>
-      <p>A few other killers have the option to execute survivors under specific circumstances: The Onryō, The Lich, The Krasue and The First.</p>
+      <p>A few other killers have the option to execute survivors under specific circumstances: The Onryō, The Lich and The First.</p>
     </div>
   </div>
 
@@ -968,7 +968,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-adept-pig">Adept Pig</h3>
       <div class="official-desc">"In a public match, achieve a merciless victory with The Pig using only her 3 unique perks."</div>
-      <p>Her perks are Make your Choice, Scourge Hook: Hangman's Trick and Surveillance.</p>
+      <p>Her perks are Make Your Choice, Scourge Hook: Hangman's Trick and Surveillance.</p>
     </div>
   </div>
 
@@ -2001,7 +2001,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-end-of-days">End of Days</h3>
       <div class="official-desc">"Hook 15 Survivors during the End Game Collapse in public matches."</div>
-      <p>The easiest way is to idle with Fired Up, Blood Warden and Hex: No One Escapes Death. Down someone near a gate, open the gate, then pick up and hook the survivor. Thanks to Blood Warden, the exit will temporarily be blocked and you can see the auras of survivors in the exit gates.</p>
+      <p>The easiest way is to idle with Fire Up, Blood Warden and Hex: No One Escapes Death. Down someone near a gate, open the gate, then pick up and hook the survivor. Thanks to Blood Warden, the exit will temporarily be blocked and you can see the auras of survivors in the exit gates.</p>
     </div>
   </div>
 
@@ -2010,7 +2010,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-adept-twins">Adept Twins</h3>
       <div class="official-desc">"Achieve a merciless victory with The Twins using only their 3 unique perks in a public match."</div>
-      <p>Their perks are Hoarder, Oppression and Coup De Grâce.</p>
+      <p>Their perks are Hoarder, Oppression and Coup de Grâce.</p>
     </div>
   </div>
 
@@ -2451,20 +2451,17 @@
       <div class="official-desc">"Apply Condemned on Survivors 30 times in public matches."</div>
       <h4>Survivor Actions That Add Condemn Stacks</h4>
       <ul>
-        <li><strong>Turning off a TV</strong> adds 1 Condemn stack to the survivor doing it.</li>
-        <li><strong>Picking up a tape</strong> from a TV adds 1 Condemn stack.</li>
-        <li><strong>Turning off a TV while holding a tape</strong> adds 1 Condemn stack.</li>
-        <li><strong>Being within 16 meters of an active TV</strong> when Sadako teleports to any TV adds 1 Condemn stack.</li>
-        <li><strong>Carrying a tape passively</strong> adds Condemn over time (1 stack every ~25 seconds) when not in chase.</li>
-        <li><strong>Healing or recovering a survivor</strong> who has Condemn stacks adds 1 Condemn stack (when Sadako has the Ring Drawing add-on equipped).</li>
+        <li><strong>Turning off a powered TV while already holding a VHS Tape</strong> adds <strong>+1 Condemn stack</strong> (retrieving a tape from a TV when empty-handed no longer adds Condemn).</li>
+        <li><strong>Being within 16 meters of any powered TV</strong> when Sadako uses Projection adds <strong>+1 Condemn stack</strong> (even if you are holding a VHS Tape, unless you are downed or hooked).</li>
       </ul>
 
       <h4>Killer Actions That Add Condemn Stacks</h4>
       <ul>
-        <li><strong>Teleporting to a TV</strong> applies 1 Condemn stack to all survivors within 16 meters of <em>any active TV</em>.</li>
-        <li><strong>Teleporting repeatedly</strong> can rapidly stack Condemn because each teleport triggers the 16-meter TV check again.</li>
-        <li><strong>Hitting a survivor carrying a tape</strong> adds 2 Condemn stacks.</li>
-        <li><strong>Using Ring Drawing</strong> spreads 1 Condemn stack to the healer whenever a condemned survivor is healed for a health state.</li>
+        <li><strong>Projecting (teleporting) to a TV</strong> applies <strong>+1 Condemn stack</strong> to all upright/injured survivors within <strong>16 meters</strong> of <em>any powered TV</em> on the map.</li>
+        <li><strong>Teleporting repeatedly</strong> rapidly builds Condemn because Projection has no cooldown and every teleport triggers the 16-meter powered-TV check.</li>
+        <li><strong>Hitting a survivor carrying a VHS Tape</strong> with a Basic Attack adds <strong>+2 Condemn stacks</strong> and destroys their tape.</li>
+        <li><strong>Hooking a condemned survivor</strong> permanently locks in up to <strong>3 stacks</strong> of their current Condemn per hook stage (up to <strong>6 locked stacks</strong> max), preventing tapes from removing those stacks.</li>
+        <li><strong>Using the Ring Drawing add-on</strong> applies <strong>+1 Condemn stack</strong> to all other survivors whenever Sadako hooks a survivor who is carrying a VHS Tape.</li>
       </ul>
     </div>
   </div>
@@ -2491,7 +2488,6 @@
         <li>Reign of Darkness (Dredge)</li>
         <li>Jigsaw's Baptism (Pig)</li>
         <li>Wailing Bell (Wraith)</li>
-        <li>Omnipresent Evil (Slasher)</li>
       </ul>
     </div>
   </div>
@@ -2963,7 +2959,7 @@
         <li>Made for This (Soma)</li>
         <li>Off the Record (Zarina)</li>
         <li>Soul Guard (Cheryl)</li>
-        <li>We're Gonna Live Forever (David)</li>
+        <li>We're Gonna Live Forever (David) if used by a team mate.</li>
       </ul>
     </div>
   </div>
@@ -4086,7 +4082,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-pro-bono">Pro Bono</h3>
       <div class="official-desc">"In public matches, give a total of 16 permanent healing charges to Survivors."</div>
-      <p>Cleanse or bless a Totem to activate <strong>Lend a Hand</strong> (Shane). While active, healing another survivor grants them up to <strong>2/3/4 additional charges</strong> to their currently equipped item, limited to once per survivor per trial. At Tier 1 (2 charges per survivor, up to 6 charges per match across 3 teammates), unlocking the associated achievement/trophy requires a minimum of <strong>3 matches</strong> (or <strong>2 matches</strong> at Tier 2/3).</p>
+      <p>Cleanse or bless a Totem to activate <strong>Lend a Hand</strong> (Shane). While healing another survivor, press the <strong>Active Ability button</strong> to grant them <strong>2/3/4 additional charges</strong>, limited to once per survivor per trial. At Tier 1 (2 charges per survivor, up to 6 charges per match across 3 teammates), unlocking the associated trophy requires a minimum of <strong>3 matches</strong> (or <strong>2 matches</strong> at Tier 2/3).</p>
     </div>
   </div>
 
