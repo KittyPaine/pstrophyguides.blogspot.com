@@ -3,7 +3,6 @@
 <!-- 1. HOMEPAGE: Global Creator Entity & Footprint -->
 <b:if cond='data:view.isHomepage'>
   <script type='application/ld+json'>
-  //<![CDATA[
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -19,14 +18,12 @@
       ]
     }
   }
-  //]]>
   </script>
 </b:if>
 
 <!-- 2. MASTER ARCHIVE INDEX: Directory Target for Crawlers -->
-<b:if cond='data:blog.url == "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html" or data:blog.url == "https://blogspot.com"'>
+<b:if cond='data:blog.url == "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
   <script type='application/ld+json'>
-  //<![CDATA[
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -38,30 +35,26 @@
       "name": "Video Game Achievement Documentation Ecosystem"
     }
   }
-  //]]>
   </script>
 </b:if>
 
 <!-- 3. INDIVIDUAL POSTS: Automates Article Content & Category Breadcrumbs -->
-<b:if cond='data:view.isPost and data:blog.url != "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html" and data:blog.url != "https://blogspot.com"'>
+<b:if cond='data:view.isPost and data:blog.url != "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
   <script type='application/ld+json'>
-  //<![CDATA[
   [
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "<data:view.title.escaped/>",
+      "headline": "<b:eval expr='data:view.title.escaped'/>",
       "description": "High-precision live-service tactical documentation baseline.",
-      "datePublished": "<data:view.createdDate.iso8601/>",
-      "dateModified": "<data:view.updatedDate.iso8601/>",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "<data:view.url.canonical/>"
+        "@id": "<b:eval expr='data:view.url.canonical'/>"
       },
       "author": {
         "@type": "Person",
         "name": "Kitty_Paine",
-        "url": "<data:blog.homepageUrl.canonical/>",
+        "url": "<b:eval expr='data:blog.homepageUrl.canonical'/>",
         "sameAs": [
           "https://truetrophies.com",
           "https://github.com",
@@ -74,7 +67,7 @@
       },
       "about": {
         "@type": "VideoGame",
-        "name": "<data:view.title.escaped/>"
+        "name": "<b:eval expr='data:view.title.escaped'/>"
       }
     },
     {
@@ -85,7 +78,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "<data:blog.homepageUrl.canonical/>"
+          "item": "<b:eval expr='data:blog.homepageUrl.canonical'/>"
         },
         {
           "@type": "ListItem",
@@ -96,12 +89,11 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "<data:view.title.escaped/>",
-          "item": "<data:view.url.canonical/>"
+          "name": "<b:eval expr='data:view.title.escaped'/>",
+          "item": "<b:eval expr='data:view.url.canonical'/>"
         }
       ]
     }
   ]
-  //]]>
   </script>
 </b:if>
