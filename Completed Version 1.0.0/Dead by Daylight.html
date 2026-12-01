@@ -1542,7 +1542,7 @@
         <li><strong>Deja Vu:</strong> Highlights the 3 closest gens and increases repair speed on them by 6%, actively breaking dangerous 3-gens early while speeding up overall match progression.</li>
       </ul>
 
-      <h4>Alternative Build</h4>
+      <h4>Alternative Build:</h4>
       <ul>
         <li><strong>Spine Chill:</strong> Detects killer proximity and boosts repair, sabotage, and unhook speeds when the killer is within 36 meters, giving reliable early warning time against stealth killers.</li>
         <li><strong>We'll Make It:</strong> Increases healing speed on other survivors by 100% for up to 90 seconds after unhooking someone, allowing for instant resets near the hook.</li>
@@ -2153,7 +2153,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-preemptive-strike">Preemptive Strike</h3>
       <div class="official-desc">"Hook a Survivor in a public match before any generators have been fully repaired."</div>
-      <p>Pretty easy with Lethal Pursuer, especially if you are low rank.</p>
+      <p>Pretty easy with Lethal Pursuer, especially if you are low grade.</p>
     </div>
   </div>
 
@@ -2227,11 +2227,11 @@
         <li>Forced Penance (Executioner)</li>
         <li>No Quarter (Houndmaster)</li>
         <li>Terminus (Mastermind)</li>
-        <li>Victor (Twins)</li>
+        <li>Blood Bond (Twins)</li>
         <li>Eyes in the Sky (Skull Merchant)</li>
         <li>Fazbear's Fright (Animatronic)</li>
         <li>Unbodied Flesh (Krasue)</li>
-        <li>Omnipresent Evil (Slasher)</li>
+        <li>Throwing Spikes (Slasher)</li>
       </ul>
     </div>
   </div>
@@ -2378,7 +2378,8 @@
         <li>Quantum Instantiation (Singularity)</li>
         <li>Hidden Pursuit (Xenomorph)</li>
         <li>UVX (Unknown)</li>
-        <li>Vile Darkness/Flight of the Damned (Lich)</li>
+        <li>Vile Darkness (Lich)</li>
+        <li>Flight of the Damned (Lich)</li>
         <li>Vampiric Shift (Dark Lord)</li>
         <li>Scent of Blood (Houndmaster)</li>
       </ul>
@@ -2448,7 +2449,23 @@
     <div class="trophy-desc">
       <h3 id="dbd-viral-video">Viral Video</h3>
       <div class="official-desc">"Apply Condemned on Survivors 30 times in public matches."</div>
-      <p>Survivors become Condemned when you teleport to a TV near them, or they are carrying a video tape when hooked. Each stack counts towards the trophy. When they have a red ring you can mori them, but if they copy the tape they remove 3 stacks.</p>
+      <h4>Survivor Actions That Add Condemn Stacks</h4>
+      <ul>
+        <li><strong>Turning off a TV</strong> adds 1 Condemn stack to the survivor doing it.</li>
+        <li><strong>Picking up a tape</strong> from a TV adds 1 Condemn stack.</li>
+        <li><strong>Turning off a TV while holding a tape</strong> adds 1 Condemn stack.</li>
+        <li><strong>Being within 16 meters of an active TV</strong> when Sadako teleports to any TV adds 1 Condemn stack.</li>
+        <li><strong>Carrying a tape passively</strong> adds Condemn over time (1 stack every ~25 seconds) when not in chase.</li>
+        <li><strong>Healing or recovering a survivor</strong> who has Condemn stacks adds 1 Condemn stack (when Sadako has the Ring Drawing add-on equipped).</li>
+      </ul>
+
+      <h4>Killer Actions That Add Condemn Stacks</h4>
+      <ul>
+        <li><strong>Teleporting to a TV</strong> applies 1 Condemn stack to all survivors within 16 meters of <em>any active TV</em>.</li>
+        <li><strong>Teleporting repeatedly</strong> can rapidly stack Condemn because each teleport triggers the 16-meter TV check again.</li>
+        <li><strong>Hitting a survivor carrying a tape</strong> adds 2 Condemn stacks.</li>
+        <li><strong>Using Ring Drawing</strong> spreads 1 Condemn stack to the healer whenever a condemned survivor is healed for a health state.</li>
+      </ul>
     </div>
   </div>
 
@@ -2474,6 +2491,7 @@
         <li>Reign of Darkness (Dredge)</li>
         <li>Jigsaw's Baptism (Pig)</li>
         <li>Wailing Bell (Wraith)</li>
+        <li>Omnipresent Evil (Slasher)</li>
       </ul>
     </div>
   </div>
@@ -2549,7 +2567,28 @@
     <div class="trophy-desc">
       <h3 id="dbd-bump-in-the-night">Bump in the Night</h3>
       <div class="official-desc">"Down Survivors during Nightfall 50 times in public matches."</div>
-      <p>This is exclusive to the Dredge. You will hear a tone, this signals the nightfall. The nightfall throws the whole map into complete darkness. It only lasts for a limited time. You can make it last longer with add-ons. Just play as normal.</p>
+      <h4>How Nightfall Triggers</h4>
+      <ul>
+        <li><strong>Activation threshold:</strong> Reaching <strong>300 Charges</strong> on the Nightfall meter automatically triggers Nightfall after a 3-second transition.</li>
+        <li><strong>Imminent warning:</strong> At <strong>85% charge</strong>, a global audio cue warns all players that Nightfall is about to begin.</li>
+        <li><strong>Base duration:</strong> Once active, Nightfall drains at <strong>1 charge per second</strong> (60 charges total), lasting <strong>60 seconds</strong> at base before a 1.5-second transition back to Daytime.</li>
+        <li><strong>Field Recorder add-on:</strong> Starts the trial immediately in Nightfall and automatically triggers Nightfall again when the final generator is completed.</li>
+      </ul>
+
+      <h4>Killer Actions That Build Nightfall Charges</h4>
+      <ul>
+        <li><strong>Injuring a survivor</strong> with a Basic Attack grants <strong>+20 Charges</strong>.</li>
+        <li><strong>Hooking a survivor</strong> grants <strong>+20 Charges</strong>.</li>
+        <li><strong>Teleporting back to the Remnant</strong> grants <strong>+10 Charges</strong>.</li>
+        <li><strong>Hiding inside a Locker</strong> builds <strong>+6 Charges per second</strong> for as long as The Dredge remains inside.</li>
+      </ul>
+
+      <h4>Passive &amp; Survivor-State Charge Conditions</h4>
+      <ul>
+        <li><strong>Passive Daytime progression:</strong> Fills automatically at <strong>+0.25 Charges per second</strong> during Daytime.</li>
+        <li><strong>Injured survivors:</strong> Each injured survivor adds a stackable <strong>+1 Charge per second</strong> (up to <strong>+4 Charges per second</strong> with all four survivors injured).</li>
+        <li><strong>Touching the Remnant during Nightfall:</strong> A survivor colliding with The Dredge's Remnant during Nightfall destroys it and drains active Nightfall time.</li>
+      </ul>
     </div>
   </div>
 
@@ -3304,7 +3343,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-battle-caster">Battle Caster</h3>
       <div class="official-desc">"As The Lich, injure a Survivor with a basic attack within 15 seconds of casting a spell 25 times."</div>
-      <p>This is easiest when already in a chase. I used the scanning spell.</p>
+      <p>This is easiest when already in a chase. I used the Dispelling Sphere.</p>
     </div>
   </div>
 
@@ -4038,7 +4077,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-roadblocks">Roadblocks</h3>
       <div class="official-desc">"In a single match, block the same Pallet 3 times."</div>
-      <p>You do not need to be in chase. Find a pallet, throw it down and vault it. It is reset and will be blocked for 60 seconds with a 60-second cooldown. Do this to the same pallet 3 times.</p>
+      <p>You do not need to be in chase. Equip Wide Open Throttle (Shane), find a pallet, throw it down and vault it. It is reset and will be blocked for 60 seconds with a 60-second cooldown. Do this to the same pallet 3 times.</p>
     </div>
   </div>
 
@@ -4047,7 +4086,7 @@
     <div class="trophy-desc">
       <h3 id="dbd-pro-bono">Pro Bono</h3>
       <div class="official-desc">"In public matches, give a total of 16 permanent healing charges to Survivors."</div>
-      <p>Bless or Cleanse a totem for 1 token, healing a survior allows you to add 2 charges per survivor per match at tier 1. It will take at least 3 matches. You can only give 2 charges to each survivor per match at tier 1.</p>
+      <p>Cleanse or bless a Totem to activate <strong>Lend a Hand</strong> (Shane). While active, healing another survivor grants them up to <strong>2/3/4 additional charges</strong> to their currently equipped item, limited to once per survivor per trial. At Tier 1 (2 charges per survivor, up to 6 charges per match across 3 teammates), unlocking the associated achievement/trophy requires a minimum of <strong>3 matches</strong> (or <strong>2 matches</strong> at Tier 2/3).</p>
     </div>
   </div>
 
