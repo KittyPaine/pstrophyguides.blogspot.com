@@ -1452,3 +1452,42 @@ td {
 .footer-outer {
   border-top: 0 dashed #bbbbbb;
 }
+
+/* --- 9. TROPHY INDEX --- */
+#trophy-reference-index {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+#trophy-reference-index summary {
+  cursor: pointer;
+  font-weight: bold;
+  user-select: none;
+}
+#auto-reference-list {
+  margin-top: 0.75rem;
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+.ref-group-heading {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1.05em;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.2rem;
+}
+.ref-group-heading:first-child {
+  margin-top: 0;
+}
+.ref-trophy-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.ref-trophy-list li {
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+.ref-desc {
+  opacity: 0.85;
+}

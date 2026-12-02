@@ -1,7 +1,7 @@
 {
   "PSTrophyGuides Overview": {
     "prefix": "overview",
-    "body": ["<div class=\"banner\">", "  <img src=\"${1:Banner_Image_URL}\" width=\"400\" alt=\"${2:}\" />", "</div>", "", "<h3 class=\"overview-heading\">${3:Quick_Overview}</h3>", "<p>${4:Game_Description}</p>", "", "<dl class=\"guide-metrics\">", "  <dt class=\"overview-heading\">${5:Difficulty_Rating}</dt>", "  <dd>${6:5/10}</dd>", "", "  <dt class=\"overview-heading\">${7:Online_Offline_Trophies}</dt>", "  <dd>${8:Online_Offline_status.}</dd>", "</dl>", "", "<span><!--more--></span>", "<div class=\"search-container\">", "  <input type=\"text\" id=\"trophySearch\" aria-label=\"Filter by trophy name, DLC name, or whether DLC is paid or free\" />", "</div>", "", "<hr />", "$0"],
+    "body": ["<div class=\"banner\">", "  <img src=\"${1:Banner_Image_URL}\" width=\"400\" alt=\"${2:}\" />", "</div>", "", "<h3 class=\"overview-heading\">${3:Quick_Overview}</h3>", "<p>${4:Game_Description}</p>", "", "<dl class=\"guide-metrics\">", "  <dt class=\"overview-heading\">${5:Difficulty_Rating}</dt>", "  <dd>${6:5/10}</dd>", "", "  <dt class=\"overview-heading\">${7:Online_Offline_Trophies}</dt>", "  <dd>${8:Online_Offline_status.}</dd>", "</dl>", "", "<span><!--more--></span>", "<div id=\"trophy-reference-block\">", "  <details id=\"trophy-reference-index\">", "    <summary>Trophy &amp; DLC Reference List</summary>", "    <div id=\"auto-reference-list\"></div>", "  </details>", "</div>", "", "<div class=\"search-container\">", "  <input type=\"text\" id=\"trophySearch\" aria-label=\"Filter by trophy name, DLC name, or whether DLC is paid or free\" />", "</div>", "", "<hr />", "$0"],
     "description": "Reusable PSTrophyGuides overview, and trophy search block"
   },
   "DLC Overview": {

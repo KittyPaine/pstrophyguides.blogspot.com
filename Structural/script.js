@@ -132,3 +132,55 @@ if (window.location.search.indexOf("m=1") > -1) {
   let cleanUrl = window.location.href.replace("?m=1", "").replace("&m=1", "");
   window.history.replaceState(null, null, cleanUrl);
 }
+
+// 5. Auto-Generated Trophy & DLC Reference Index
+// What it does: Parses base-game h3[id] headings, .dlc-container sections, and sibling .official-desc text on DOMContentLoaded to populate a collapsible read-only reference list above the search bar.
+//<![CDATA[
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("auto-reference-list");
+  if (!container) return;
+
+  function createTrophyItem(h3) {
+    const li = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = h3.textContent.trim();
+    li.appendChild(title);
+
+    const nextEl = h3.nextElementSibling;
+    if (nextEl && nextEl.classList.contains("official-desc")) {
+      const desc = document.createElement("span");
+      desc.className = "ref-desc";
+      desc.textContent = ` — ${nextEl.textContent.trim()}`;
+      li.appendChild(desc);
+    }
+
+    return li;
+  }
+
+  function appendGroup(headingText, headings) {
+    if (!headings.length) return;
+
+    const groupTitle = document.createElement("div");
+    groupTitle.className = "ref-group-heading";
+    groupTitle.innerHTML = `<strong>${headingText}</strong>`;
+    container.appendChild(groupTitle);
+
+    const ul = document.createElement("ul");
+    ul.className = "ref-trophy-list";
+    headings.forEach((h3) => ul.appendChild(createTrophyItem(h3)));
+    container.appendChild(ul);
+  }
+
+  const baseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
+  appendGroup("Platinum / Base Game", baseTrophies);
+
+  const dlcSections = document.querySelectorAll("section.dlc-container");
+  dlcSections.forEach((section) => {
+    const dlcHeadingEl = section.querySelector(".dlc-heading");
+    const dlcName = dlcHeadingEl ? dlcHeadingEl.textContent.trim() : section.dataset.group || "DLC";
+
+    const dlcTrophies = Array.from(section.querySelectorAll("h3[id]"));
+    appendGroup(dlcName, dlcTrophies);
+  });
+});
+//]]>
