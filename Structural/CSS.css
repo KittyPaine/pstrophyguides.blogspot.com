@@ -48,22 +48,21 @@ html body .region-inner {
   border: none !important;
 }
 
-
 /* --- 2. LINKS & HOVERS --- */
 /* --- Global Links, Visited & Hover States --- */
 a:link {
   text-decoration: none;
-  color: #8C6A42 !important; /* Standard links start neutral silver */
+  color: #8c6a42 !important; /* Standard links start neutral silver */
 }
 
 a:visited {
   text-decoration: none;
-  color: #8C6A42 !important; /* Visited links take on the bronze tone */
+  color: #8c6a42 !important; /* Visited links take on the bronze tone */
 }
 
 a:hover {
   text-decoration: underline;
-  color: #8C6A42 !important; /* Hover matches visited bronze tone */
+  color: #8c6a42 !important; /* Hover matches visited bronze tone */
 }
 
 /* --- Unified Global Button, Action Links & Archive Widgets --- */
@@ -101,8 +100,8 @@ div.post a[class*="btn"]:hover,
 .comms-row a:hover,
 .post-body a:hover,
 .dev-side-col a:hover {
-  color: #8C6A42 !important; /* Matches visited/hover bronze */
-  border-color: #8C6A42 !important;
+  color: #8c6a42 !important; /* Matches visited/hover bronze */
+  border-color: #8c6a42 !important;
   text-decoration: underline !important;
 }
 
@@ -114,13 +113,24 @@ h2 {
 div.widget > h2,
 div.widget h2.title {
   margin: 0 0 1em 0;
-  font: normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  font:
+    normal bold 11px Arial,
+    Tahoma,
+    Helvetica,
+    FreeSans,
+    sans-serif;
   color: #000000;
 }
 
-h3.post-title, .comments h4 {
-  font: normal normal 22px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
-  margin: .75em 0 0;
+h3.post-title,
+.comments h4 {
+  font:
+    normal normal 22px Arial,
+    Tahoma,
+    Helvetica,
+    FreeSans,
+    sans-serif;
+  margin: 0.75em 0 0;
 }
 
 .post-title,
@@ -139,7 +149,7 @@ h1.post-title {
   font-weight: bold !important;
   color: #7ab9f0 !important;
   line-height: 1.2 !important;
-  margin: .75em 0 15px !important;
+  margin: 0.75em 0 15px !important;
 }
 
 .dlc-heading {
@@ -167,7 +177,6 @@ h1.post-title {
   display: block !important;
 }
 
-
 /* --- 4. HEADER & TABS --- */
 .header-outer,
 header,
@@ -191,7 +200,7 @@ header,
   color: #1e90ff !important;
   text-align: center !important;
   font-size: clamp(24px, 3.8vw, 44px) !important;
-  text-shadow: 
+  text-shadow:
     0 0 8px #000000,
     0 0 16px #000000,
     0 0 24px rgba(30, 144, 255, 0.7) !important;
@@ -224,8 +233,13 @@ header,
 
 .tabs-inner .widget li a {
   display: inline-block;
-  padding: .6em 1em;
-  font: normal normal 14px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  padding: 0.6em 1em;
+  font:
+    normal normal 14px Arial,
+    Tahoma,
+    Helvetica,
+    FreeSans,
+    sans-serif;
   color: #8d8d8d;
   border-left: 1px solid #ffffff;
   border-right: 0 solid #404040;
@@ -235,17 +249,17 @@ header,
   border-left: none;
 }
 
-.tabs-inner .widget li.selected a, .tabs-inner .widget li a:hover {
+.tabs-inner .widget li.selected a,
+.tabs-inner .widget li a:hover {
   color: #000000;
   background-color: #e9e9e9;
   text-decoration: none;
 }
 
-
 /* --- 5. WIDGETS & CUSTOM COMPONENTS --- */
 .widget .zippy {
   color: #8d8d8d;
-  text-shadow: 2px 2px 1px rgba(0, 0, 0, .1);
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.1);
 }
 
 /* Sidebar & Post Containers */
@@ -290,13 +304,13 @@ div.post,
 }
 
 .PopularPosts a {
-  color: #C5A059 !important;
+  color: #c5a059 !important;
   text-decoration: none !important;
 }
 
 .PopularPosts a:hover,
 .PopularPosts a:focus {
-  color: #C5A059 !important;
+  color: #c5a059 !important;
   text-decoration: underline !important;
 }
 
@@ -308,10 +322,10 @@ div.post,
 
 /* Custom Bio & Tech Grid Component */
 .custom-bio-container {
-  background-color: transparent !important; 
-  border: none !important;  
-  box-shadow: none !important;  
-  padding: 5px 10px !important;  
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 5px 10px !important;
   text-align: left !important;
   color: #c5c5c5 !important;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -319,19 +333,19 @@ div.post,
 }
 
 .about-avatar-final {
-  width: 110px !important; 
+  width: 110px !important;
   height: 110px !important;
   border-radius: 50% !important;
-  border: 3px solid #0070CC !important;
+  border: 3px solid #0070cc !important;
   display: block !important;
   margin: 0 auto 15px auto !important;
-  box-shadow: 0 0 15px #0070CC !important;
+  box-shadow: 0 0 15px #0070cc !important;
   object-fit: cover !important;
 }
 
 .bio-title {
   display: block !important;
-  color: #C5A059 !important; 
+  color: #c5a059 !important;
   font-size: 0.8rem !important;
   font-weight: bold !important;
   margin-bottom: 8px !important;
@@ -345,13 +359,13 @@ div.post,
   font-size: 0.85rem !important;
   line-height: 1.4 !important;
   margin-bottom: 12px !important;
-  border-left: 2px solid #C5A059 !important;
+  border-left: 2px solid #c5a059 !important;
   padding-left: 10px !important;
 }
 
 .tech-grid {
   font-size: 0.78rem !important;
-  font-family: 'Consolas', 'Courier New', monospace;
+  font-family: "Consolas", "Courier New", monospace;
 }
 
 .tech-grid span {
@@ -361,18 +375,18 @@ div.post,
 }
 
 .tech-grid strong {
-  color: #C5A059 !important;
+  color: #c5a059 !important;
 }
 
 /* Portfolio Avatar & Comms Component */
 .portfolio-avatar-final {
-  width: 110px !important; 
+  width: 110px !important;
   height: 110px !important;
   border-radius: 50% !important;
-  border: 3px solid #0070CC !important;
+  border: 3px solid #0070cc !important;
   display: block !important;
   margin: 0 auto 15px auto !important;
-  box-shadow: 0 0 15px #0070CC !important;
+  box-shadow: 0 0 15px #0070cc !important;
   object-fit: cover !important;
 }
 
@@ -383,7 +397,7 @@ div.post,
 
 .portfolio-title {
   display: block !important;
-  color: #C5A059 !important; 
+  color: #c5a059 !important;
   font-size: 0.95rem !important;
   font-weight: bold !important;
   margin-bottom: 8px !important;
@@ -392,9 +406,9 @@ div.post,
 }
 
 .comms-grid {
-  color: #D4AF37 !important; 
+  color: #d4af37 !important;
   font-size: 0.82rem !important;
-  font-family: 'Consolas', 'Courier New', monospace;
+  font-family: "Consolas", "Courier New", monospace;
 }
 
 .comms-row {
@@ -402,15 +416,16 @@ div.post,
   display: block;
 }
 
-.comms-row p{
-  colour: #888888;
+.comms-row p {
+  color: #888888;
 }
 
 .comms-row strong {
-  color: #C5A059 !important;
+  color: #c5a059 !important;
 }
 
-.comms-row a, .comms-row span {
+.comms-row a,
+.comms-row span {
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -433,11 +448,12 @@ div.post,
   color: #666;
   margin-top: 12px;
   line-height: 1.4;
-  border-left: 2px solid #C5A059;
+  border-left: 2px solid #c5a059;
   padding-left: 10px;
 }
 
-.op-disclaimer strong, .op-disclaimer a {
+.op-disclaimer strong,
+.op-disclaimer a {
   color: #7ab9f0;
   text-decoration: none;
 }
@@ -476,7 +492,7 @@ div.post,
 
 #kp-journey .kp-eyebrow {
   margin: 0 0 5px;
-  color: #C5A059;
+  color: #c5a059;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -565,7 +581,7 @@ div.post,
 }
 
 #kp-journey .kp-stage h3 {
-  color: #C5A059;
+  color: #c5a059;
 }
 
 #kp-journey .kp-stage p,
@@ -578,14 +594,14 @@ div.post,
 
 #kp-journey .kp-projects-heading {
   margin: 20px 0 10px;
-  color: #C5A059;
+  color: #c5a059;
   font-size: 17px;
 }
 
 #kp-journey .kp-project a {
   display: inline-block;
   margin-bottom: 6px;
-` color: #C5A059;
+  color: #c5a059;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
@@ -872,15 +888,19 @@ dd {
   margin-bottom: 20px !important;
 }
 
-.post-body img, .post-body .tr-caption-container, .Profile img, .Image img,
+.post-body img,
+.post-body .tr-caption-container,
+.Profile img,
+.Image img,
 .BlogList .item-thumbnail img {
   padding: 1px;
   background: #ffffff;
   border: 1px solid #e9e9e9;
-  box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
 }
 
-.post-body img, .post-body .tr-caption-container {
+.post-body img,
+.post-body .tr-caption-container {
   padding: 2px;
 }
 
@@ -892,7 +912,7 @@ dd {
   padding: 0;
   background: transparent;
   border: none;
-  box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.1);
 }
 
 .post-header {
@@ -1008,7 +1028,6 @@ dd,
 .trophy-desc p:last-child {
   margin-bottom: 0 !important;
 }
-
 
 /* --- 7. TABLES, GRIDS & SPECIAL CARDS --- */
 table {
@@ -1183,13 +1202,13 @@ td {
 }
 
 .offense-title {
-  background: #E51A1C;
+  background: #e51a1c;
   color: #8fc8ff;
   border: 1px solid #336699;
 }
 
 .defense-title {
-  background: #1893E5;
+  background: #1893e5;
   color: #8fc8ff;
   border: 1px solid #336699;
 }
@@ -1267,13 +1286,6 @@ td {
   color: #7ec8ff;
 }
 
-.challenge-strategy {
-  margin-top: 4px;
-  font-size: 0.92em;
-  line-height: 1.45;
-  opacity: 0.9;
-}
-
 @media (max-width: 768px) {
   .op-meta-header {
     flex-direction: column;
@@ -1286,7 +1298,6 @@ td {
     width: 100%;
   }
 }
-
 
 /* --- 8. WARNINGS, MEDIA & UTILITIES --- */
 .warning {
@@ -1407,7 +1418,6 @@ td {
   height: auto !important;
 }
 
-
 /* --- 9. COMMENTS & FOOTER --- */
 #comments .comment-author {
   padding-top: 1.5em;
@@ -1421,7 +1431,7 @@ td {
 }
 
 .avatar-image-container {
-  margin: .2em 0 0;
+  margin: 0.2em 0 0;
 }
 
 #comments .avatar-image-container img {
@@ -1450,7 +1460,8 @@ td {
   background: transparent none no-repeat scroll top center;
 }
 
-.blog-pager-older-link, .home-link,
+.blog-pager-older-link,
+.home-link,
 .blog-pager-newer-link {
   background-color: #ffffff;
   padding: 5px;
@@ -1460,41 +1471,10 @@ td {
   border-top: 0 dashed #bbbbbb;
 }
 
-/* --- 9. TROPHY INDEX --- */
-#trophy-reference-index {
-  margin-bottom: 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid #444;
-  border-radius: 6px;
-}
-#trophy-reference-index summary {
-  cursor: pointer;
-  font-weight: bold;
-  user-select: none;
-}
-#auto-reference-list {
-  margin-top: 0.75rem;
-  max-height: 350px;
-  overflow-y: auto;
-  padding-right: 0.5rem;
-}
-.ref-group-heading {
-  margin: 0.85rem 0 0.35rem;
-  font-size: 1.05em;
-  border-bottom: 1px solid #333;
-  padding-bottom: 0.2rem;
-}
-.ref-group-heading:first-child {
-  margin-top: 0;
-}
-.ref-trophy-list {
-  margin: 0;
-  padding-left: 1.25rem;
-}
-.ref-trophy-list li {
-  margin-bottom: 0.3rem;
-  line-height: 1.4;
-}
-.ref-desc {
-  opacity: 0.85;
+/* --- 10. MOBILE FONT READABILITY OVERRIDE (DESKTOP-VIEW SAFE) --- */
+html.is-mobile-view .trophy-desc .official-desc,
+html.is-mobile-view .trophy-desc p,
+html.is-mobile-view .trophy-desc li {
+  font-size: 22px !important;
+  line-height: 1.55 !important;
 }

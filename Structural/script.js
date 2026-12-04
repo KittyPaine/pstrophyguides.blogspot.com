@@ -184,3 +184,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 //]]>
+
+// 5. Auto-Generated Trophy & DLC Reference Index
+// What it does: Parses base-game h3[id] headings, .dlc-container sections, and sibling .official-desc text on DOMContentLoaded to populate a collapsible read-only reference list above the search bar.
+//<![CDATA[
+(function () {
+  var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+  if (isMobileDevice) {
+    document.documentElement.classList.add("is-mobile-view");
+  }
+})();
+//]]>

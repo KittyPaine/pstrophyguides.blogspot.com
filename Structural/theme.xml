@@ -18,7 +18,7 @@ Consolidated, centralized, and optimized for maximum speed and clean architectur
 *::before,
 *::after {
   box-sizing: border-box;
-} 
+}
 
 html,
 body {
@@ -412,7 +412,7 @@ div.post,
 }
 
 .comms-row p{
-  colour: #888888;
+  color: #888888;
 }
 
 .comms-row strong {
@@ -594,7 +594,7 @@ div.post,
 #kp-journey .kp-project a {
   display: inline-block;
   margin-bottom: 6px;
-` color: #C5A059;
+  color: #C5A059;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
@@ -1276,13 +1276,6 @@ td {
   color: #7ec8ff;
 }
 
-.challenge-strategy {
-  margin-top: 4px;
-  font-size: 0.92em;
-  line-height: 1.45;
-  opacity: 0.9;
-}
-
 @media (max-width: 768px) {
   .op-meta-header {
     flex-direction: column;
@@ -1469,43 +1462,12 @@ td {
   border-top: 0 dashed #bbbbbb;
 }
 
-/* --- 9. TROPHY INDEX --- */
-#trophy-reference-index {
-  margin-bottom: 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid #444;
-  border-radius: 6px;
-}
-#trophy-reference-index summary {
-  cursor: pointer;
-  font-weight: bold;
-  user-select: none;
-}
-#auto-reference-list {
-  margin-top: 0.75rem;
-  max-height: 350px;
-  overflow-y: auto;
-  padding-right: 0.5rem;
-}
-.ref-group-heading {
-  margin: 0.85rem 0 0.35rem;
-  font-size: 1.05em;
-  border-bottom: 1px solid #333;
-  padding-bottom: 0.2rem;
-}
-.ref-group-heading:first-child {
-  margin-top: 0;
-}
-.ref-trophy-list {
-  margin: 0;
-  padding-left: 1.25rem;
-}
-.ref-trophy-list li {
-  margin-bottom: 0.3rem;
-  line-height: 1.4;
-}
-.ref-desc {
-  opacity: 0.85;
+/* --- 10. MOBILE FONT READABILITY OVERRIDE (DESKTOP-VIEW SAFE) --- */
+html.is-mobile-view .trophy-desc .official-desc,
+html.is-mobile-view .trophy-desc p,
+html.is-mobile-view .trophy-desc li {
+  font-size: 22px !important;
+  line-height: 1.55 !important;
 }
   ]]></b:skin>
 
@@ -3240,6 +3202,19 @@ document.addEventListener('DOMContentLoaded', () => {
     appendGroup(dlcName, dlcTrophies);
   });
 });
+//]]>
+    </script>
+<script>
+//<![CDATA[
+  (function () {
+    var isMobileDevice =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+    if (isMobileDevice) {
+      document.documentElement.classList.add('is-mobile-view');
+    }
+  })();
 //]]>
 </script>
 </body>
