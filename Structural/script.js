@@ -1,3 +1,6 @@
+//<![CDATA[
+/* jshint esversion: 9 */
+
 // 1. Trophy Filtering System (#trophySearch)
 // What it does: Dynamically filters trophy cards, DLC overview nodes, and category sections in real time based on user input, matching by trophy name, DLC group name, or DLC pricing status ("paid" or "free").
 // Updated Trophy Filtering System (#trophySearch) with Physical DLC Containers
@@ -133,61 +136,50 @@ if (window.location.search.indexOf("m=1") > -1) {
   window.history.replaceState(null, null, cleanUrl);
 }
 
-// 5. Auto-Generated Trophy & DLC Reference Index
-// What it does: Parses base-game h3[id] headings, .dlc-container sections, and sibling .official-desc text on DOMContentLoaded to populate a collapsible read-only reference list above the search bar.
-//<![CDATA[
+// Filter Status Counter + Reset + Escape Support
+// What it does: Updates #filter-count (aria-live="polite") whenever #trophySearch fires "input", supports clicking #resetTrophySearch, and clears search on Escape.
 document.addEventListener("DOMContentLoaded", () => {
-  const container = document.getElementById("auto-reference-list");
-  if (!container) return;
+  const searchInput = document.getElementById("trophySearch");
+  const resetButton = document.getElementById("resetTrophySearch");
+  const filterCountEl = document.getElementById("filter-count");
+  if (!searchInput) return;
 
-  function createTrophyItem(h3) {
-    const li = document.createElement("li");
-    const title = document.createElement("strong");
-    title.textContent = h3.textContent.trim();
-    li.appendChild(title);
+  function updateFilterCount() {
+    if (!filterCountEl) return;
 
-    const nextEl = h3.nextElementSibling;
-    if (nextEl && nextEl.classList.contains("official-desc")) {
-      const desc = document.createElement("span");
-      desc.className = "ref-desc";
-      desc.textContent = ` — ${nextEl.textContent.trim()}`;
-      li.appendChild(desc);
+    // Count visible trophy headings/items (adjust selector if your filter hides a wrapper card instead of h3[id])
+    const allTrophies = Array.from(document.querySelectorAll("h3[id]"));
+    const visibleTrophies = allTrophies.filter((el) => {
+      const card = el.closest(".trophy-card, .trophy-item, li") || el;
+      return card.offsetParent !== null && getComputedStyle(card).display !== "none";
+    });
+
+    filterCountEl.textContent = `Showing ${visibleTrophies.length} of ${allTrophies.length} trophies`;
+  }
+
+  searchInput.addEventListener("input", updateFilterCount);
+
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      searchInput.focus();
+    });
+  }
+
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && searchInput.value !== "") {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
     }
-
-    return li;
-  }
-
-  function appendGroup(headingText, headings) {
-    if (!headings.length) return;
-
-    const groupTitle = document.createElement("div");
-    groupTitle.className = "ref-group-heading";
-    groupTitle.innerHTML = `<strong>${headingText}</strong>`;
-    container.appendChild(groupTitle);
-
-    const ul = document.createElement("ul");
-    ul.className = "ref-trophy-list";
-    headings.forEach((h3) => ul.appendChild(createTrophyItem(h3)));
-    container.appendChild(ul);
-  }
-
-  const baseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
-  appendGroup("Platinum / Base Game", baseTrophies);
-
-  const dlcSections = document.querySelectorAll("section.dlc-container");
-  dlcSections.forEach((section) => {
-    const dlcHeadingEl = section.querySelector(".dlc-heading");
-    const dlcName = dlcHeadingEl ? dlcHeadingEl.textContent.trim() : section.dataset.group || "DLC";
-
-    const dlcTrophies = Array.from(section.querySelectorAll("h3[id]"));
-    appendGroup(dlcName, dlcTrophies);
   });
-});
-//]]>
 
-// 5. Auto-Generated Trophy & DLC Reference Index
-// What it does: Parses base-game h3[id] headings, .dlc-container sections, and sibling .official-desc text on DOMContentLoaded to populate a collapsible read-only reference list above the search bar.
-//<![CDATA[
+  // Initialize count on page load
+  updateFilterCount();
+});
+
+// 6. Mobile Device Class Detection (.is-mobile-view)
+// What it does: Detects mobile devices via User-Agent or touch/screen width when desktop mode is active and adds .is-mobile-view to <html> for scoped mobile CSS overrides.
 (function () {
   var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
 

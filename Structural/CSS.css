@@ -1478,3 +1478,11 @@ html.is-mobile-view .trophy-desc li {
   font-size: 22px !important;
   line-height: 1.55 !important;
 }
+
+/* --- 11. AUTO-GENERATED TROPHY & DLC REFERENCE INDEX --- */
+#auto-reference-list {
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+}
