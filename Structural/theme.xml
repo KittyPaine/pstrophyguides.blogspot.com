@@ -1469,6 +1469,14 @@ html.is-mobile-view .trophy-desc li {
   font-size: 22px !important;
   line-height: 1.55 !important;
 }
+
+/* --- 11. AUTO-GENERATED TROPHY & DLC REFERENCE INDEX --- */
+#auto-reference-list {
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+}
   ]]></b:skin>
 
     <b:template-skin>
@@ -2997,9 +3005,35 @@ head.appendChild(script);
         document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);
       }, 10);
 </script>
-<script type='text/javascript'>
+<script>
 //<![CDATA[
-// Updated Trophy Filtering System (#trophySearch) - Fixed Nested Trophy Name Search
+/* jshint esversion: 9 */
+
+// 1. Trophy Filtering System (#trophySearch) + Reset + Live Result Count
+// What it does: Filters .trophy and .dlc-trophy items by trophy name, DLC group name, "paid"/"free" DLC status, or "missable"/"glitchy"/"buggy" keywords, resets via #resetTrophySearch, toggles .dlc-container and .media-container visibility, and updates #filter-count.
+function updateFilterCount() {
+  const filterCountEl = document.getElementById("filter-count");
+  if (!filterCountEl) return;
+
+  const allTrophies = Array.from(document.querySelectorAll(".trophy, .dlc-trophy"));
+  const visibleTrophies = allTrophies.filter((trophy) => !trophy.classList.contains("is-hidden"));
+
+  filterCountEl.textContent = `Showing ${visibleTrophies.length} of ${allTrophies.length} trophies`;
+}
+
+function hasTrueDataAttr(el, attrName) {
+  if (!el) return false;
+  return (el.dataset[attrName] || "").toLowerCase().trim() === "true";
+}
+
+function isTrophyMissable(trophy) {
+  return hasTrueDataAttr(trophy, "missable");
+}
+
+function isTrophyGlitchy(trophy) {
+  return hasTrueDataAttr(trophy, "glitchy");
+}
+
 function filterTrophies() {
   const input = document.querySelector("#trophySearch");
   if (!input) return;
@@ -3007,7 +3041,10 @@ function filterTrophies() {
   const query = input.value.toLowerCase().trim();
   const isStatusSearch = query === "paid" || query === "free";
   const wantedStatus = query === "paid" ? "true" : "false";
-  
+  const isMissableSearch = query === "missable";
+  const isGlitchySearch = query === "glitchy" || query === "buggy";
+  const isSpecialKeyword = isStatusSearch || isMissableSearch || isGlitchySearch;
+
   const dlcContainers = document.querySelectorAll(".dlc-container");
   const matchingGroups = new Set();
 
@@ -3016,12 +3053,8 @@ function filterTrophies() {
     const group = (container.dataset.group || "").toLowerCase().trim();
     const paidStatus = container.dataset.paid;
 
-    const groupMatches = !isStatusSearch && query !== "" && group.includes(query);
-    const containerMatches =
-      !query ||
-      (isStatusSearch
-        ? paidStatus === wantedStatus
-        : groupMatches);
+    const groupMatches = !isSpecialKeyword && query !== "" && group.includes(query);
+    const containerMatches = !query || (isStatusSearch ? paidStatus === wantedStatus : groupMatches);
 
     if (containerMatches && group) matchingGroups.add(group);
   }
@@ -3029,31 +3062,17 @@ function filterTrophies() {
   // 2. Process ALL individual trophies across the page (Base game & inside DLC containers)
   for (const trophy of document.querySelectorAll(".trophy, .dlc-trophy")) {
     const name = (trophy.dataset.name || "").toLowerCase();
-    
-    // Find if this trophy is inside a container and if that container matched a DLC/pricing query
     const parentContainer = trophy.closest(".dlc-container");
-    let containerAllows = true;
 
-    if (parentContainer) {
-      const containerGroup = (parentContainer.dataset.group || "").toLowerCase().trim();
-      const containerPaid = parentContainer.dataset.paid;
-      
-      if (isStatusSearch) {
-        containerAllows = (containerPaid === wantedStatus);
-      } else if (query && matchingGroups.has(containerGroup)) {
-        containerAllows = true;
-      }
-    }
-
-    // A trophy matches if:
-    // - There is no query, OR
-    // - Its own data-name matches the query, OR
-    // - Its parent container matched a group/pricing search query
     let matches;
     if (!query) {
       matches = true;
+    } else if (isMissableSearch) {
+      matches = isTrophyMissable(trophy);
+    } else if (isGlitchySearch) {
+      matches = isTrophyGlitchy(trophy);
     } else if (isStatusSearch) {
-      matches = parentContainer ? (parentContainer.dataset.paid === wantedStatus) : false;
+      matches = parentContainer ? parentContainer.dataset.paid === wantedStatus : false;
     } else {
       const nameMatches = name.includes(query);
       const groupMatches = parentContainer && matchingGroups.has((parentContainer.dataset.group || "").toLowerCase().trim());
@@ -3061,50 +3080,53 @@ function filterTrophies() {
     }
 
     trophy.classList.toggle("is-hidden", !matches);
-    trophy.style.setProperty(
-      "display",
-      matches ? "flex" : "none",
-      "important"
-    );
+    trophy.style.setProperty("display", matches ? "flex" : "none", "important");
   }
 
-  // 3. Category Section & DLC Container Visibility Clean-up
+  // 3. DLC Container visibility clean-up
   for (const container of dlcContainers) {
     const hasVisibleChild = container.querySelector(".trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
     const group = (container.dataset.group || "").toLowerCase().trim();
-    const groupQueryMatch = !isStatusSearch && query && group.includes(query);
+    const groupQueryMatch = !isSpecialKeyword && query && group.includes(query);
     const statusQueryMatch = isStatusSearch && container.dataset.paid === wantedStatus;
 
     const shouldShowContainer = !query || groupQueryMatch || statusQueryMatch || hasVisibleChild;
 
     container.classList.toggle("is-hidden", !shouldShowContainer);
-    container.style.setProperty(
-      "display",
-      shouldShowContainer ? "block" : "none",
-      "important"
-    );
+    container.style.setProperty("display", shouldShowContainer ? "block" : "none", "important");
   }
 
-  // 4. Category Section Containment Check (protecting videos, tables, and isolated elements)
+  // 4. Category Section (.media-container) containment check
   for (const section of document.querySelectorAll(".media-container")) {
-    const hasVisibleContent = section.querySelector(
-      ".dlc-container:not(.is-hidden), .trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)"
-    );
+    const hasVisibleContent = section.querySelector(".dlc-container:not(.is-hidden), .trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
 
-    section.style.setProperty(
-      "display",
-      !query || hasVisibleContent ? "block" : "none",
-      "important"
-    );
+    section.style.setProperty("display", !query || hasVisibleContent ? "block" : "none", "important");
   }
+
+  updateFilterCount();
+}
+
+function resetTrophySearch() {
+  const input = document.querySelector("#trophySearch");
+  if (!input) return;
+
+  input.value = "";
+  filterTrophies();
+  input.focus();
+}
+
+function updateSearchLabelAndPlaceholder(input) {
+  input.placeholder = "Search trophies...";
 }
 
 function initializeTrophySearch() {
   const input = document.querySelector("#trophySearch");
 
   if (input) {
-    input.placeholder = "Filter by Trophy Name, DLC Name, Paid or Free for DLC";
+    updateSearchLabelAndPlaceholder(input);
     filterTrophies();
+  } else {
+    updateFilterCount();
   }
 }
 
@@ -3119,52 +3141,85 @@ document.addEventListener("input", function (event) {
     filterTrophies();
   }
 });
-//]]>
-</script>
-<script>
-  // Instantly transform the post title tag from h3 to h1 for SEO semantics
-  document.addEventListener(&quot;DOMContentLoaded&quot;, function() {
-    var postTitles = document.querySelectorAll(&#39;h3.post-title&#39;);
-    postTitles.forEach(function(oldH3) {
-      var h1 = document.createElement(&#39;h1&#39;);
-      h1.className = oldH3.className;
-      h1.innerHTML = oldH3.innerHTML;
-      // Copy over any inline styles or specific attributes if needed
-      oldH3.parentNode.replaceChild(h1, oldH3);
-    });
-  });
-</script>
-<script>
-if (window.location.search.indexOf(&#39;m=1&#39;) &gt; -1) {
-    let cleanUrl = window.location.href.replace(&#39;?m=1&#39;, &#39;&#39;).replace(&#39;&amp;m=1&#39;, &#39;&#39;);
-    window.history.replaceState(null, null, cleanUrl);
+
+document.addEventListener("click", function (event) {
+  const resetBtn = event.target.closest("#resetTrophySearch");
+  if (resetBtn) {
+    resetTrophySearch();
   }
-</script>
-<script>
-document.querySelectorAll(&#39;meta[name=&quot;viewport&quot;]&#39;).forEach(function(tag) {
+});
+
+// 2. SEO Post Title Heading Fix (h3.post-title -> h1.post-title)
+// What it does: Instantly transforms Blogger's default h3 post headlines into semantic h1 tags on page load while preserving existing CSS classes and styling.
+document.addEventListener("DOMContentLoaded", function () {
+  var postTitles = document.querySelectorAll("h3.post-title");
+  postTitles.forEach(function (oldH3) {
+    var h1 = document.createElement("h1");
+    h1.className = oldH3.className;
+    h1.innerHTML = oldH3.innerHTML;
+    oldH3.parentNode.replaceChild(h1, oldH3);
+  });
+});
+
+// 3. Mobile Desktop Viewport Override (1360px @ 0.28 Scale)
+// What it does: Removes Blogger's hardcoded width=1100 mobile viewport tag and forces mobile browsers to render the full 1360px desktop layout zoomed out to 28% by default while keeping pinch-to-zoom enabled.
+document.querySelectorAll('meta[name="viewport"]').forEach(function (tag) {
   tag.remove();
 });
-var meta = document.createElement(&#39;meta&#39;);
-meta.name = &#39;viewport&#39;;
-meta.content = &#39;width=1360, initial-scale=0.28, maximum-scale=5.0, user-scalable=yes&#39;;
+var meta = document.createElement("meta");
+meta.name = "viewport";
+meta.content = "width=1360, initial-scale=0.28, maximum-scale=5.0, user-scalable=yes";
 document.head.appendChild(meta);
-</script>
-    <script>
-//<![CDATA[
-document.addEventListener('DOMContentLoaded', () => {
-  const container = document.getElementById('auto-reference-list');
+
+// 4. Canonical URL Hygiene (?m=1 Parameter Stripper)
+// What it does: Silently strips Blogger's ?m=1 / &m=1 mobile redirect parameter from the browser address bar via history.replaceState without reloading the page.
+if (window.location.search.indexOf("m=1") > -1) {
+  let cleanUrl = window.location.href.replace("?m=1", "").replace("&m=1", "");
+  window.history.replaceState(null, null, cleanUrl);
+}
+
+// 5. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
+// What it does: Populates #auto-reference-list dynamically with italic Missable/Glitchy tags and sets #trophySearch when a trophy item is clicked.
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("auto-reference-list");
   if (!container) return;
 
+  function hasTrueFlag(el, attrName) {
+    if (!el) return false;
+    return (el.dataset[attrName] || "").toLowerCase().trim() === "true";
+  }
+
   function createTrophyItem(h3) {
-    const li = document.createElement('li');
-    const title = document.createElement('strong');
-    title.textContent = h3.textContent.trim();
+    const trophyTitle = h3.textContent.trim();
+    const trophyCard = h3.closest(".trophy, .dlc-trophy");
+    const isMissable = hasTrueFlag(trophyCard, "missable");
+    const isGlitchy = hasTrueFlag(trophyCard, "glitchy");
+
+    const li = document.createElement("li");
+    li.dataset.trophyName = trophyTitle;
+
+    const title = document.createElement("strong");
+    title.textContent = trophyTitle;
     li.appendChild(title);
 
+    if (isMissable) {
+      const emMissable = document.createElement("em");
+      emMissable.className = "ref-tag ref-missable";
+      emMissable.textContent = " (Missable)";
+      li.appendChild(emMissable);
+    }
+
+    if (isGlitchy) {
+      const emGlitchy = document.createElement("em");
+      emGlitchy.className = "ref-tag ref-glitchy";
+      emGlitchy.textContent = " (Glitchy)";
+      li.appendChild(emGlitchy);
+    }
+
     const nextEl = h3.nextElementSibling;
-    if (nextEl && nextEl.classList.contains('official-desc')) {
-      const desc = document.createElement('span');
-      desc.className = 'ref-desc';
+    if (nextEl && nextEl.classList.contains("official-desc")) {
+      const desc = document.createElement("span");
+      desc.className = "ref-desc";
       desc.textContent = ` — ${nextEl.textContent.trim()}`;
       li.appendChild(desc);
     }
@@ -3175,46 +3230,119 @@ document.addEventListener('DOMContentLoaded', () => {
   function appendGroup(headingText, headings) {
     if (!headings.length) return;
 
-    const groupTitle = document.createElement('div');
-    groupTitle.className = 'ref-group-heading';
-    groupTitle.innerHTML = `<strong>${headingText}</strong>`;
+    const groupTitle = document.createElement("div");
+    groupTitle.className = "ref-group-heading";
+    const strong = document.createElement("strong");
+    strong.textContent = headingText;
+    groupTitle.appendChild(strong);
     container.appendChild(groupTitle);
 
-    const ul = document.createElement('ul');
-    ul.className = 'ref-trophy-list';
+    const ul = document.createElement("ul");
+    ul.className = "ref-trophy-list";
     headings.forEach((h3) => ul.appendChild(createTrophyItem(h3)));
     container.appendChild(ul);
   }
 
-  const baseTrophies = Array.from(document.querySelectorAll('h3[id]')).filter(
-    (h3) => !h3.closest('.dlc-container')
+  function getSubHeadingFromElement(el) {
+    if (!el) return null;
+    if (el.matches("h2.dlc-heading")) return el;
+    if (el.matches(".media-container")) {
+      return el.querySelector("h2.dlc-heading");
+    }
+    return null;
+  }
+
+  const groupedHeadings = new Set();
+  const subSectionGroups = [];
+
+  // Walk <section> blocks outside .dlc-container and split by each sub-heading (e.g., Survivor Trophies, Survivor Adepts)
+  Array.from(document.querySelectorAll("section")).forEach((section) => {
+    if (section.closest(".dlc-container")) return;
+
+    let currentGroup = null;
+
+    Array.from(section.children).forEach((child) => {
+      if (child.matches(".dlc-container") || child.querySelector(".dlc-container")) return;
+
+      const headingEl = getSubHeadingFromElement(child);
+      if (headingEl) {
+        const title = headingEl.textContent.trim();
+        if (title) {
+          currentGroup = { title, trophies: [] };
+          subSectionGroups.push(currentGroup);
+        }
+        return;
+      }
+
+      const foundTrophies = child.matches("h3[id]")
+        ? [child]
+        : Array.from(child.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
+
+      if (foundTrophies.length && currentGroup) {
+        foundTrophies.forEach((h3) => {
+          currentGroup.trophies.push(h3);
+          groupedHeadings.add(h3);
+        });
+      }
+    });
+  });
+
+  // 1. Base-game trophies outside sub-header sections and outside .dlc-container
+  const ungroupedBaseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter(
+    (h3) => !h3.closest(".dlc-container") && !groupedHeadings.has(h3)
   );
-  appendGroup('Platinum / Base Game', baseTrophies);
+  appendGroup("Platinum / Base Game", ungroupedBaseTrophies);
 
-  const dlcSections = document.querySelectorAll('section.dlc-container');
+  // 2. Sub-sections (e.g., Survivor Trophies, Survivor Adepts, Killer Trophies, Killer Adepts, Misc. Trophies)
+  subSectionGroups.forEach(({ title, trophies }) => {
+    appendGroup(title, trophies);
+  });
+
+  // 3. DLC containers
+  const dlcSections = document.querySelectorAll(".dlc-container");
   dlcSections.forEach((section) => {
-    const dlcHeadingEl = section.querySelector('.dlc-heading');
-    const dlcName = dlcHeadingEl
-      ? dlcHeadingEl.textContent.trim()
-      : section.dataset.group || 'DLC';
+    const dlcHeadingEl = section.querySelector(".dlc-heading");
+    const dlcName = dlcHeadingEl ? dlcHeadingEl.textContent.trim() : section.dataset.group || "DLC";
 
-    const dlcTrophies = Array.from(section.querySelectorAll('h3[id]'));
+    const dlcTrophies = Array.from(section.querySelectorAll("h3[id]"));
     appendGroup(dlcName, dlcTrophies);
   });
-});
-//]]>
-    </script>
-<script>
-//<![CDATA[
-  (function () {
-    var isMobileDevice =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-      (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
 
-    if (isMobileDevice) {
-      document.documentElement.classList.add('is-mobile-view');
+  // 4. Click-to-Filter from the reference index
+  const searchInput = document.getElementById("trophySearch");
+  if (!searchInput) return;
+
+  container.addEventListener("click", (event) => {
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    if (!trophyItem || !container.contains(trophyItem)) return;
+
+    const trophyName = trophyItem.dataset.trophyName;
+    if (!trophyName) return;
+
+    searchInput.value = trophyName;
+    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const targetHeading = Array.from(document.querySelectorAll("h3[id]")).find(
+      (h3) => h3.textContent.trim() === trophyName
+    );
+
+    if (targetHeading) {
+      targetHeading.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-  })();
+  });
+});
+
+// 6. Mobile Device Class Detection (.is-mobile-view)
+// What it does: Detects mobile devices via User-Agent or touch/screen width when desktop mode is active and adds .is-mobile-view to <html> for scoped mobile CSS overrides.
+(function () {
+  var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+  if (isMobileDevice) {
+    document.documentElement.classList.add("is-mobile-view");
+  }
+})();
 //]]>
 </script>
 </body>

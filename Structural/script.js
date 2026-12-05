@@ -1,10 +1,31 @@
 //<![CDATA[
 /* jshint esversion: 9 */
 
-// 1. Trophy Filtering System (#trophySearch)
-// What it does: Dynamically filters trophy cards, DLC overview nodes, and category sections in real time based on user input, matching by trophy name, DLC group name, or DLC pricing status ("paid" or "free").
-// Updated Trophy Filtering System (#trophySearch) with Physical DLC Containers
-// Updated Trophy Filtering System (#trophySearch) - Fixed Nested Trophy Name Search
+// 1. Trophy Filtering System (#trophySearch) + Reset + Live Result Count
+// What it does: Filters .trophy and .dlc-trophy items by trophy name, DLC group name, "paid"/"free" DLC status, or "missable"/"glitchy"/"buggy" keywords, resets via #resetTrophySearch, toggles .dlc-container and .media-container visibility, and updates #filter-count.
+function updateFilterCount() {
+  const filterCountEl = document.getElementById("filter-count");
+  if (!filterCountEl) return;
+
+  const allTrophies = Array.from(document.querySelectorAll(".trophy, .dlc-trophy"));
+  const visibleTrophies = allTrophies.filter((trophy) => !trophy.classList.contains("is-hidden"));
+
+  filterCountEl.textContent = `Showing ${visibleTrophies.length} of ${allTrophies.length} trophies`;
+}
+
+function hasTrueDataAttr(el, attrName) {
+  if (!el) return false;
+  return (el.dataset[attrName] || "").toLowerCase().trim() === "true";
+}
+
+function isTrophyMissable(trophy) {
+  return hasTrueDataAttr(trophy, "missable");
+}
+
+function isTrophyGlitchy(trophy) {
+  return hasTrueDataAttr(trophy, "glitchy");
+}
+
 function filterTrophies() {
   const input = document.querySelector("#trophySearch");
   if (!input) return;
@@ -12,6 +33,9 @@ function filterTrophies() {
   const query = input.value.toLowerCase().trim();
   const isStatusSearch = query === "paid" || query === "free";
   const wantedStatus = query === "paid" ? "true" : "false";
+  const isMissableSearch = query === "missable";
+  const isGlitchySearch = query === "glitchy" || query === "buggy";
+  const isSpecialKeyword = isStatusSearch || isMissableSearch || isGlitchySearch;
 
   const dlcContainers = document.querySelectorAll(".dlc-container");
   const matchingGroups = new Set();
@@ -21,7 +45,7 @@ function filterTrophies() {
     const group = (container.dataset.group || "").toLowerCase().trim();
     const paidStatus = container.dataset.paid;
 
-    const groupMatches = !isStatusSearch && query !== "" && group.includes(query);
+    const groupMatches = !isSpecialKeyword && query !== "" && group.includes(query);
     const containerMatches = !query || (isStatusSearch ? paidStatus === wantedStatus : groupMatches);
 
     if (containerMatches && group) matchingGroups.add(group);
@@ -30,29 +54,15 @@ function filterTrophies() {
   // 2. Process ALL individual trophies across the page (Base game & inside DLC containers)
   for (const trophy of document.querySelectorAll(".trophy, .dlc-trophy")) {
     const name = (trophy.dataset.name || "").toLowerCase();
-
-    // Find if this trophy is inside a container and if that container matched a DLC/pricing query
     const parentContainer = trophy.closest(".dlc-container");
-    let containerAllows = true;
 
-    if (parentContainer) {
-      const containerGroup = (parentContainer.dataset.group || "").toLowerCase().trim();
-      const containerPaid = parentContainer.dataset.paid;
-
-      if (isStatusSearch) {
-        containerAllows = containerPaid === wantedStatus;
-      } else if (query && matchingGroups.has(containerGroup)) {
-        containerAllows = true;
-      }
-    }
-
-    // A trophy matches if:
-    // - There is no query, OR
-    // - Its own data-name matches the query, OR
-    // - Its parent container matched a group/pricing search query
     let matches;
     if (!query) {
       matches = true;
+    } else if (isMissableSearch) {
+      matches = isTrophyMissable(trophy);
+    } else if (isGlitchySearch) {
+      matches = isTrophyGlitchy(trophy);
     } else if (isStatusSearch) {
       matches = parentContainer ? parentContainer.dataset.paid === wantedStatus : false;
     } else {
@@ -65,11 +75,11 @@ function filterTrophies() {
     trophy.style.setProperty("display", matches ? "flex" : "none", "important");
   }
 
-  // 3. Category Section & DLC Container Visibility Clean-up
+  // 3. DLC Container visibility clean-up
   for (const container of dlcContainers) {
     const hasVisibleChild = container.querySelector(".trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
     const group = (container.dataset.group || "").toLowerCase().trim();
-    const groupQueryMatch = !isStatusSearch && query && group.includes(query);
+    const groupQueryMatch = !isSpecialKeyword && query && group.includes(query);
     const statusQueryMatch = isStatusSearch && container.dataset.paid === wantedStatus;
 
     const shouldShowContainer = !query || groupQueryMatch || statusQueryMatch || hasVisibleChild;
@@ -78,20 +88,37 @@ function filterTrophies() {
     container.style.setProperty("display", shouldShowContainer ? "block" : "none", "important");
   }
 
-  // 4. Category Section Containment Check (protecting videos, tables, and isolated elements)
+  // 4. Category Section (.media-container) containment check
   for (const section of document.querySelectorAll(".media-container")) {
     const hasVisibleContent = section.querySelector(".dlc-container:not(.is-hidden), .trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
 
     section.style.setProperty("display", !query || hasVisibleContent ? "block" : "none", "important");
   }
+
+  updateFilterCount();
+}
+
+function resetTrophySearch() {
+  const input = document.querySelector("#trophySearch");
+  if (!input) return;
+
+  input.value = "";
+  filterTrophies();
+  input.focus();
+}
+
+function updateSearchLabelAndPlaceholder(input) {
+  input.placeholder = "Search trophies...";
 }
 
 function initializeTrophySearch() {
   const input = document.querySelector("#trophySearch");
 
   if (input) {
-    input.placeholder = "Filter by Trophy Name, DLC Name, Paid or Free for DLC";
+    updateSearchLabelAndPlaceholder(input);
     filterTrophies();
+  } else {
+    updateFilterCount();
   }
 }
 
@@ -104,6 +131,13 @@ if (document.readyState === "loading") {
 document.addEventListener("input", function (event) {
   if (event.target && event.target.id === "trophySearch") {
     filterTrophies();
+  }
+});
+
+document.addEventListener("click", function (event) {
+  const resetBtn = event.target.closest("#resetTrophySearch");
+  if (resetBtn) {
+    resetTrophySearch();
   }
 });
 
@@ -136,46 +170,154 @@ if (window.location.search.indexOf("m=1") > -1) {
   window.history.replaceState(null, null, cleanUrl);
 }
 
-// Filter Status Counter + Reset + Escape Support
-// What it does: Updates #filter-count (aria-live="polite") whenever #trophySearch fires "input", supports clicking #resetTrophySearch, and clears search on Escape.
+// 5. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
+// What it does: Populates #auto-reference-list dynamically with italic Missable/Glitchy tags and sets #trophySearch when a trophy item is clicked.
 document.addEventListener("DOMContentLoaded", () => {
-  const searchInput = document.getElementById("trophySearch");
-  const resetButton = document.getElementById("resetTrophySearch");
-  const filterCountEl = document.getElementById("filter-count");
-  if (!searchInput) return;
+  const container = document.getElementById("auto-reference-list");
+  if (!container) return;
 
-  function updateFilterCount() {
-    if (!filterCountEl) return;
-
-    // Count visible trophy headings/items (adjust selector if your filter hides a wrapper card instead of h3[id])
-    const allTrophies = Array.from(document.querySelectorAll("h3[id]"));
-    const visibleTrophies = allTrophies.filter((el) => {
-      const card = el.closest(".trophy-card, .trophy-item, li") || el;
-      return card.offsetParent !== null && getComputedStyle(card).display !== "none";
-    });
-
-    filterCountEl.textContent = `Showing ${visibleTrophies.length} of ${allTrophies.length} trophies`;
+  function hasTrueFlag(el, attrName) {
+    if (!el) return false;
+    return (el.dataset[attrName] || "").toLowerCase().trim() === "true";
   }
 
-  searchInput.addEventListener("input", updateFilterCount);
+  function createTrophyItem(h3) {
+    const trophyTitle = h3.textContent.trim();
+    const trophyCard = h3.closest(".trophy, .dlc-trophy");
+    const isMissable = hasTrueFlag(trophyCard, "missable");
+    const isGlitchy = hasTrueFlag(trophyCard, "glitchy");
 
-  if (resetButton) {
-    resetButton.addEventListener("click", () => {
-      searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-      searchInput.focus();
-    });
-  }
+    const li = document.createElement("li");
+    li.dataset.trophyName = trophyTitle;
 
-  searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && searchInput.value !== "") {
-      searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+    const title = document.createElement("strong");
+    title.textContent = trophyTitle;
+    li.appendChild(title);
+
+    if (isMissable) {
+      const emMissable = document.createElement("em");
+      emMissable.className = "ref-tag ref-missable";
+      emMissable.textContent = " (Missable)";
+      li.appendChild(emMissable);
     }
+
+    if (isGlitchy) {
+      const emGlitchy = document.createElement("em");
+      emGlitchy.className = "ref-tag ref-glitchy";
+      emGlitchy.textContent = " (Glitchy)";
+      li.appendChild(emGlitchy);
+    }
+
+    const nextEl = h3.nextElementSibling;
+    if (nextEl && nextEl.classList.contains("official-desc")) {
+      const desc = document.createElement("span");
+      desc.className = "ref-desc";
+      desc.textContent = ` — ${nextEl.textContent.trim()}`;
+      li.appendChild(desc);
+    }
+
+    return li;
+  }
+
+  function appendGroup(headingText, headings) {
+    if (!headings.length) return;
+
+    const groupTitle = document.createElement("div");
+    groupTitle.className = "ref-group-heading";
+    const strong = document.createElement("strong");
+    strong.textContent = headingText;
+    groupTitle.appendChild(strong);
+    container.appendChild(groupTitle);
+
+    const ul = document.createElement("ul");
+    ul.className = "ref-trophy-list";
+    headings.forEach((h3) => ul.appendChild(createTrophyItem(h3)));
+    container.appendChild(ul);
+  }
+
+  function getSubHeadingFromElement(el) {
+    if (!el) return null;
+    if (el.matches("h2.dlc-heading")) return el;
+    if (el.matches(".media-container")) {
+      return el.querySelector("h2.dlc-heading");
+    }
+    return null;
+  }
+
+  const groupedHeadings = new Set();
+  const subSectionGroups = [];
+
+  // Walk <section> blocks outside .dlc-container and split by each sub-heading (e.g., Survivor Trophies, Survivor Adepts)
+  Array.from(document.querySelectorAll("section")).forEach((section) => {
+    if (section.closest(".dlc-container")) return;
+
+    let currentGroup = null;
+
+    Array.from(section.children).forEach((child) => {
+      if (child.matches(".dlc-container") || child.querySelector(".dlc-container")) return;
+
+      const headingEl = getSubHeadingFromElement(child);
+      if (headingEl) {
+        const title = headingEl.textContent.trim();
+        if (title) {
+          currentGroup = { title, trophies: [] };
+          subSectionGroups.push(currentGroup);
+        }
+        return;
+      }
+
+      const foundTrophies = child.matches("h3[id]") ? [child] : Array.from(child.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
+
+      if (foundTrophies.length && currentGroup) {
+        foundTrophies.forEach((h3) => {
+          currentGroup.trophies.push(h3);
+          groupedHeadings.add(h3);
+        });
+      }
+    });
   });
 
-  // Initialize count on page load
-  updateFilterCount();
+  // 1. Base-game trophies outside sub-header sections and outside .dlc-container
+  const ungroupedBaseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container") && !groupedHeadings.has(h3));
+  appendGroup("Platinum / Base Game", ungroupedBaseTrophies);
+
+  // 2. Sub-sections (e.g., Survivor Trophies, Survivor Adepts, Killer Trophies, Killer Adepts, Misc. Trophies)
+  subSectionGroups.forEach(({ title, trophies }) => {
+    appendGroup(title, trophies);
+  });
+
+  // 3. DLC containers
+  const dlcSections = document.querySelectorAll(".dlc-container");
+  dlcSections.forEach((section) => {
+    const dlcHeadingEl = section.querySelector(".dlc-heading");
+    const dlcName = dlcHeadingEl ? dlcHeadingEl.textContent.trim() : section.dataset.group || "DLC";
+
+    const dlcTrophies = Array.from(section.querySelectorAll("h3[id]"));
+    appendGroup(dlcName, dlcTrophies);
+  });
+
+  // 4. Click-to-Filter from the reference index
+  const searchInput = document.getElementById("trophySearch");
+  if (!searchInput) return;
+
+  container.addEventListener("click", (event) => {
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    if (!trophyItem || !container.contains(trophyItem)) return;
+
+    const trophyName = trophyItem.dataset.trophyName;
+    if (!trophyName) return;
+
+    searchInput.value = trophyName;
+    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const targetHeading = Array.from(document.querySelectorAll("h3[id]")).find((h3) => h3.textContent.trim() === trophyName);
+
+    if (targetHeading) {
+      targetHeading.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
 });
 
 // 6. Mobile Device Class Detection (.is-mobile-view)
