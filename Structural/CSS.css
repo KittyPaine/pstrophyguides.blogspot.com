@@ -430,7 +430,9 @@ div.post,
 }
 
 .comms-row p {
-  color: #888888;
+  display: inline !important;
+  margin: 0 !important;
+  color: #888888 !important;
 }
 
 .comms-row strong {
