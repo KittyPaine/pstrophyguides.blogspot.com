@@ -51,25 +51,28 @@ html body .region-inner {
 /* --- 2. LINKS & HOVERS --- */
 /* --- Global Links, Visited & Hover States --- */
 a:link {
-  text-decoration: none;
-  color: #8c6a42 !important; /* Standard links start neutral silver */
+  color: #c5a059 !important; /* Trophy gold for unclicked links */
+  text-decoration: underline;
+  text-decoration-color: #c5a059;
+  text-underline-offset: 2px;
 }
 
 a:visited {
-  text-decoration: none;
   color: #8c6a42 !important; /* Visited links take on the bronze tone */
+  text-decoration: none;
 }
 
 a:hover {
+  color: #f1bb59 !important; /* Bright gold on hover */
   text-decoration: underline;
-  color: #8c6a42 !important; /* Hover matches visited bronze tone */
+  text-decoration-color: #f1bb59;
+  text-underline-offset: 2px;
 }
 
 /* --- Unified Global Button, Action Links & Archive Widgets --- */
 .dev-side-link,
 .log-link,
 .comms-row a,
-.trophy-desc a,
 a.silver-btn,
 div.post a[class*="btn"],
 .sidebar a[class*="link"],
@@ -77,14 +80,22 @@ div.post a[class*="btn"],
 .archive-content a,
 .archivedate a,
 .kp-project a,
-.dev-side-col a,
-.post-body a {
+.dev-side-col a {
   color: #888888 !important;
   text-decoration: none !important;
   transition: all 0.2s ease-in-out !important;
 }
 
-/* Hover and Active states for buttons and archives */
+/* Inline guide links stand out clearly against solution body text */
+.trophy-desc a:link,
+.post-body a:link {
+  color: #c5a059 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #c5a059 !important;
+  text-underline-offset: 2px;
+}
+
+/* Hover and Active states */
 .dev-side-link:hover,
 .dev-side-link:focus,
 .log-link:hover,
@@ -100,9 +111,11 @@ div.post a[class*="btn"]:hover,
 .comms-row a:hover,
 .post-body a:hover,
 .dev-side-col a:hover {
-  color: #8c6a42 !important; /* Matches visited/hover bronze */
-  border-color: #8c6a42 !important;
+  color: #f1bb59 !important;
+  border-color: #c5a059 !important;
   text-decoration: underline !important;
+  text-decoration-color: #f1bb59 !important;
+  text-underline-offset: 2px;
 }
 
 /* --- 3. HEADINGS & TYPOGRAPHY --- */
@@ -1419,6 +1432,36 @@ td {
 }
 
 /* --- 9. COMMENTS & FOOTER --- */
+#comments,
+.comments,
+.footer-outer {
+  background-color: rgba(11, 14, 19, 0.94) !important;
+  border: 1.5px solid #0070cc !important;
+  border-radius: 10px !important;
+  padding: 14px 18px !important;
+  margin-top: 16px !important;
+  margin-bottom: 16px !important;
+}
+
+/* Prevent double border when #Attribution1 is nested inside .footer-outer */
+.footer-outer #Attribution1,
+#Attribution1 {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Smaller copyright & attribution text */
+#Attribution1,
+#Attribution1 .widget-content,
+.footer-outer,
+.footer-outer .widget-content {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: #888888 !important;
+}
+
 #comments .comment-author {
   padding-top: 1.5em;
   border-top: 1px solid #e9e9e9;
@@ -1465,10 +1508,6 @@ td {
 .blog-pager-newer-link {
   background-color: #ffffff;
   padding: 5px;
-}
-
-.footer-outer {
-  border-top: 0 dashed #bbbbbb;
 }
 
 /* --- 10. MOBILE FONT READABILITY OVERRIDE (DESKTOP-VIEW SAFE) --- */
