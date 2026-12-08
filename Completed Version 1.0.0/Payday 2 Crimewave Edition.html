@@ -24,8 +24,23 @@
 </aside>
 
 <span><!--more--></span>
-<div class="search-container">
-  <input type="text" id="trophySearch" aria-label="Filter by trophy name, DLC name, or whether DLC is paid or free" />
+<div id="trophy-reference-block">
+  <details id="trophy-reference-index">
+    <summary>Trophy &amp; DLC Reference List</summary>
+    <p class="reference-hint">Click the trophy to search it automatically.</p>
+    <div id="auto-reference-list"></div>
+  </details>
+</div>
+
+<div class="search-controls">
+  <label for="trophySearch" class="trophy-search-label"> Filter trophies by name, DLC name, or keyword: <strong>paid</strong>, <strong>free</strong>, <strong>missable</strong>, or <strong>glitchy</strong> / <strong>buggy</strong>. </label>
+  <div class="search-container">
+    <input type="text" id="trophySearch" placeholder="Search trophies..." aria-label="Filter by trophy name, DLC name, or whether DLC is paid or free, missable, or glitchy" />
+    <button type="button" id="resetTrophySearch" class="reset-search-btn" aria-label="Reset search filter">Reset</button>
+  </div>
+  <p class="filter-status">
+    <span id="filter-count" aria-live="polite"></span>
+  </p>
 </div>
 
 <hr />
