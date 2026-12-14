@@ -75,7 +75,7 @@ function filterTrophies() {
     trophy.style.setProperty("display", matches ? "flex" : "none", "important");
   }
 
-  // 3. DLC Container visibility clean-up
+  // 3. DLC Container & Overview visibility clean-up
   for (const container of dlcContainers) {
     const hasVisibleChild = container.querySelector(".trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
     const group = (container.dataset.group || "").toLowerCase().trim();
@@ -86,6 +86,19 @@ function filterTrophies() {
 
     container.classList.toggle("is-hidden", !shouldShowContainer);
     container.style.setProperty("display", shouldShowContainer ? "block" : "none", "important");
+
+    // Hide .overview-node (and trailing <hr>) during specific trophy-name/keyword searches
+    const overview = container.querySelector(".overview-node");
+    const divider = container.querySelector(":scope > hr");
+    const shouldShowOverview = !query || groupQueryMatch || statusQueryMatch;
+
+    if (overview) {
+      overview.classList.toggle("is-hidden", !shouldShowOverview);
+      overview.style.setProperty("display", shouldShowOverview ? "block" : "none", "important");
+    }
+    if (divider) {
+      divider.style.setProperty("display", shouldShowOverview ? "block" : "none", "important");
+    }
   }
 
   // 4. Category Section (.media-container) containment check
