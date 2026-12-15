@@ -867,6 +867,7 @@ div.post,
   padding: 10px 25px 25px 25px !important;
 }
 
+
 .post-body p,
 .post-body span,
 .post-body td,
@@ -1024,7 +1025,10 @@ hr {
 .trophy-desc li,
 dd,
 .post-body dd,
-.post-body p {
+.post-body p,
+.post-body ol,
+.post-body ul,
+.post-body li {
   color: #888888 !important;
 }
 

@@ -1036,7 +1036,10 @@ hr {
 .trophy-desc li,
 dd,
 .post-body dd,
-.post-body p {
+.post-body p,
+.post-body ol,
+.post-body ul,
+.post-body li {
   color: #888888 !important;
 }
 
