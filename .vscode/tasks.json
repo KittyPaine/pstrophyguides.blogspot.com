@@ -1,0 +1,8 @@
+{
+  "inputs": [{ "default": "Payday 2 Crimewave Edition.html", "description": "Guide file to check", "id": "guideFile", "type": "promptString" }],
+  "tasks": [
+    { "args": ["tools/guide_check.py", "${file}"], "command": "py", "group": { "isDefault": true, "kind": "build" }, "label": "Check guide (current file)", "options": { "cwd": "${workspaceFolder}" }, "presentation": { "clear": true, "panel": "dedicated", "reveal": "always" }, "problemMatcher": [], "type": "shell" },
+    { "args": ["tools/guide_check.py", "${input:guideFile}"], "command": "py", "label": "Check guide (pick file)", "options": { "cwd": "${workspaceFolder}" }, "presentation": { "clear": true, "panel": "dedicated", "reveal": "always" }, "problemMatcher": [], "type": "shell" }
+  ],
+  "version": "2.0.0"
+}
