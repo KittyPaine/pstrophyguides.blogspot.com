@@ -3060,6 +3060,10 @@ function updateFilterCount() {
   const filterCountEl = document.getElementById("filter-count");
   if (!filterCountEl) return;
 
+  if (!filterCountEl.hasAttribute("aria-live")) {
+    filterCountEl.setAttribute("aria-live", "polite");
+  }
+
   const allTrophies = Array.from(document.querySelectorAll(".trophy, .dlc-trophy"));
   const visibleTrophies = allTrophies.filter((trophy) => !trophy.classList.contains("is-hidden"));
 
@@ -3128,7 +3132,7 @@ function filterTrophies() {
     trophy.style.setProperty("display", matches ? "flex" : "none", "important");
   }
 
-// 3. DLC Container & Overview visibility clean-up
+  // 3. DLC Container & Overview visibility clean-up
   for (const container of dlcContainers) {
     const hasVisibleChild = container.querySelector(".trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
     const group = (container.dataset.group || "").toLowerCase().trim();
@@ -3255,6 +3259,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const li = document.createElement("li");
     li.dataset.trophyName = trophyTitle;
+    li.setAttribute("tabindex", "0");
+    li.setAttribute("role", "button");
 
     const title = document.createElement("strong");
     title.textContent = trophyTitle;
@@ -3332,9 +3338,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const foundTrophies = child.matches("h3[id]")
-        ? [child]
-        : Array.from(child.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
+      const foundTrophies = child.matches("h3[id]") ? [child] : Array.from(child.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container"));
 
       if (foundTrophies.length && currentGroup) {
         foundTrophies.forEach((h3) => {
@@ -3346,9 +3350,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 1. Base-game trophies outside sub-header sections and outside .dlc-container
-  const ungroupedBaseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter(
-    (h3) => !h3.closest(".dlc-container") && !groupedHeadings.has(h3)
-  );
+  const ungroupedBaseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container") && !groupedHeadings.has(h3));
   appendGroup("Platinum / Base Game", ungroupedBaseTrophies);
 
   // 2. Sub-sections (e.g., Survivor Trophies, Survivor Adepts, Killer Trophies, Killer Adepts, Misc. Trophies)
@@ -3366,12 +3368,11 @@ document.addEventListener("DOMContentLoaded", () => {
     appendGroup(dlcName, dlcTrophies);
   });
 
-  // 4. Click-to-Filter from the reference index
+  // 4. Click-to-Filter & Keyboard-to-Filter from the reference index
   const searchInput = document.getElementById("trophySearch");
   if (!searchInput) return;
 
-  container.addEventListener("click", (event) => {
-    const trophyItem = event.target.closest("li[data-trophy-name]");
+  function selectTrophyItem(trophyItem) {
     if (!trophyItem || !container.contains(trophyItem)) return;
 
     const trophyName = trophyItem.dataset.trophyName;
@@ -3380,15 +3381,33 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.value = trophyName;
     searchInput.dispatchEvent(new Event("input", { bubbles: true }));
 
-    const targetHeading = Array.from(document.querySelectorAll("h3[id]")).find(
-      (h3) => h3.textContent.trim() === trophyName
-    );
+    const targetHeading = Array.from(document.querySelectorAll("h3[id]")).find((h3) => h3.textContent.trim() === trophyName);
 
     if (targetHeading) {
       targetHeading.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetHeading.setAttribute("tabindex", "-1");
+      targetHeading.focus({ preventScroll: true });
     } else {
       searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+  }
+
+  container.addEventListener("click", (event) => {
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    selectTrophyItem(trophyItem);
+  });
+
+  container.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    if (!trophyItem || !container.contains(trophyItem)) return;
+
+    if (event.key === " ") {
+      event.preventDefault();
+    }
+
+    selectTrophyItem(trophyItem);
   });
 });
 

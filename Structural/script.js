@@ -7,6 +7,10 @@ function updateFilterCount() {
   const filterCountEl = document.getElementById("filter-count");
   if (!filterCountEl) return;
 
+  if (!filterCountEl.hasAttribute("aria-live")) {
+    filterCountEl.setAttribute("aria-live", "polite");
+  }
+
   const allTrophies = Array.from(document.querySelectorAll(".trophy, .dlc-trophy"));
   const visibleTrophies = allTrophies.filter((trophy) => !trophy.classList.contains("is-hidden"));
 
@@ -202,6 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const li = document.createElement("li");
     li.dataset.trophyName = trophyTitle;
+    li.setAttribute("tabindex", "0");
+    li.setAttribute("role", "button");
 
     const title = document.createElement("strong");
     title.textContent = trophyTitle;
@@ -309,12 +315,11 @@ document.addEventListener("DOMContentLoaded", () => {
     appendGroup(dlcName, dlcTrophies);
   });
 
-  // 4. Click-to-Filter from the reference index
+  // 4. Click-to-Filter & Keyboard-to-Filter from the reference index
   const searchInput = document.getElementById("trophySearch");
   if (!searchInput) return;
 
-  container.addEventListener("click", (event) => {
-    const trophyItem = event.target.closest("li[data-trophy-name]");
+  function selectTrophyItem(trophyItem) {
     if (!trophyItem || !container.contains(trophyItem)) return;
 
     const trophyName = trophyItem.dataset.trophyName;
@@ -327,9 +332,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (targetHeading) {
       targetHeading.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetHeading.setAttribute("tabindex", "-1");
+      targetHeading.focus({ preventScroll: true });
     } else {
       searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+  }
+
+  container.addEventListener("click", (event) => {
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    selectTrophyItem(trophyItem);
+  });
+
+  container.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    const trophyItem = event.target.closest("li[data-trophy-name]");
+    if (!trophyItem || !container.contains(trophyItem)) return;
+
+    if (event.key === " ") {
+      event.preventDefault();
+    }
+
+    selectTrophyItem(trophyItem);
   });
 });
 
