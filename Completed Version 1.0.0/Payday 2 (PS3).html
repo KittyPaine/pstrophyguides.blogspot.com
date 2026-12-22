@@ -16,8 +16,23 @@
 <p>I am the original author of this <a href="https://www.truetrophies.com/game/Payday-2/walkthrough" target="_blank" rel="noopener noreferrer">True Trophies Guide</a>.</p>
 
 <span><!--more--></span>
-<div class="search-container">
-  <input type="text" id="trophySearch" aria-label="Filter by trophy name, DLC name, or whether DLC is paid or free" />
+<div id="trophy-reference-block">
+  <details id="trophy-reference-index">
+    <summary>Trophy &amp; DLC Reference List</summary>
+    <p class="reference-hint">Click the trophy to search it automatically.</p>
+    <div id="auto-reference-list"></div>
+  </details>
+</div>
+
+<div class="search-controls">
+  <label for="trophySearch" class="trophy-search-label">Filter trophies by name, DLC name or keyword: <strong>paid</strong>, <strong>free</strong>, <strong>missable</strong> or <strong>glitchy</strong>/<strong>buggy</strong>.</label>
+  <div class="search-container">
+    <input type="text" id="trophySearch" placeholder="Search trophies..." aria-label="Filter by trophy name, DLC name or whether DLC is paid or free, missable or glitchy" />
+    <button type="button" id="resetTrophySearch" class="reset-search-btn" aria-label="Reset search filter">Reset</button>
+  </div>
+  <p class="filter-status">
+    <span id="filter-count" aria-live="polite"></span>
+  </p>
 </div>
 
 <hr />
@@ -26,6 +41,7 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-g5h__MpjLiU0pPfiCgc_wfQc8flSQYXv-fIt5Zy5cwi21d9puqZj5MTsaSKA4jzxkLaz6_o0uSFAplONPG5fW1my-Qgx7LTDgBxcgPhc-_iM92CYp_UFyRIQUfYwKgYCjHKXdD15e1I/s0/1Sa76841.png" class="trophy-img" alt="Completely OVERKILL Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-completely-overkill">Completely OVERKILL</h3>
+    <div class="official-desc">"Complete everything. OVERKILL salutes you!"</div>
     <p>The Platinum.</p>
   </div>
 </div>
@@ -34,7 +50,8 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnnZus4tKji7evKK6WOqR8_x6nOdB29MqxrcOsG9i5MuZRc-87NO9oXXxFH6-FPMmWojRT-89onVr_J2G4mZhB-f2A4oX84fScm4yEPFfPTQDDeo49yIBTdkGYeT7tM59AraTzSjVXIFs/s0/2S3d28a1.png" class="trophy-img" alt="Coming in Hot Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-coming-in-hot">Coming in Hot</h3>
-    <p>Start Watchdogs on normal, then buy the upgraded escape vehicle. Secure the bags as normal and be waiting where the escape arrives. Best done solo.</p>
+    <div class="official-desc">"On day 1 of the Watchdogs job, don't let the cops shoot and destroy the escape vehicle."</div>
+    <p>Start Watchdogs on Normal and buy the upgraded escape vehicle. Secure the bags as normal and be waiting where the escape arrives. This is best done solo.</p>
   </div>
 </div>
 
@@ -42,21 +59,22 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRyVxnxX1oPkkChd7NBW7pdk4Q7Az79gz-r90PUjNu7k4IPTpNfAuNECiHjNXDQuL3Dak8BmJmxgyCyolSG6igygAm6NSsWlAF-Go_yMwcKX5-zs47-ENZSsVCp_UJlIVErRigkW_-AwQ/s0/3S83175f.png" class="trophy-img" alt="Fish A.I. Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-fish-a-i">Fish A.I.</h3>
-    <p>Extremely easy, on Day 2 of Watchdogs throw a bag of coke in the water. Be sure to retrieve it from the truck as it will respawn there.</p>
+    <div class="official-desc">"On day 2 of the Watchdogs job, throw a loot bag into the sea, hoping fish move away as it gets near."</div>
+    <p>On Day 2 of Watchdogs, throw a bag of coke into the sea. Be sure to retrieve it from the truck, as it will respawn there.</p>
   </div>
 </div>
 
-<div class="category-section">
+<div class="media-container">
   <div class="trophy" data-name="Guessing Game">
     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8k6IIf98QJMDvRlEWJPYr_pBgSL3BV3XVHLn8VmsipVa_t4BCWI1hBUGbmiUAfExfaKzO8AKB24jLhgOE27cM1dkapCVyXS54500gCd6MrSqTdklqjqVL0cmj40AgRM5ULzmv5uKG34o/s0/4Se2e07c.png" class="trophy-img" alt="Guessing Game Trophy" />
     <div class="trophy-desc">
       <h3 id="pd2-ps3-guessing-game">Guessing Game</h3>
-      <p>This one is stealth as well as RNG. You're required to disable 2 alarm boxes while in stealth and secure the server. Which alarm boxes depends on RNG.</p>
-      <h4>Exploit</h4>
-      <p>
-        Courtesy of <a href="https://www.reddit.com/r/paydaytheheist/s/XKyVnppy4F" target="_blank" rel="noopener noreferrer">latinuspuer on Reddit</a>: <br />
-        You can bypass the power box objective by using a shotgun on 2 lamp shades. Wide part faces the wall/door you wish to phase through. Shoot 1st one through the door, which will be your escape. 2nd one will get you inside (you shoot the shade while standing on it). Whether you burn a jammer or wait for drill is up to you. Ideally, you want the door downstairs for easiest access, but it can be done anywhere (it's just annoying to get them upstairs while avoiding guards). There are 3 lamps on the ground floor to use.
-      </p>
+      <div class="official-desc">"On day 2 of the  Firestarter job, complete the heist in stealth without hacking the computer."</div>
+      <p>This one is in stealth, as well as RNG. You're required to disable 2 alarm boxes while in stealth and secure the server. Which alarm boxes depends on RNG.</p>
+      <h4>Exploit:</h4>
+      <p>Courtesy of <a href="https://www.reddit.com/r/paydaytheheist/s/XKyVnppy4F" target="_blank" rel="noopener noreferrer">latinuspuer on Reddit</a></p>
+        <You class="official-desc">You can bypass the power box objective by using a shotgun on 2 lamp shades. Wide part faces the wall/door you wish to phase through. Shoot 1st one through the door, which will be your escape. 2nd one will get you inside (you shoot the shade while standing on it). Whether you burn a jammer or wait for drill is up to you. Ideally, you want the door downstairs for easiest access, but it can be done anywhere (it's just annoying to get them upstairs while avoiding guards). There are 3 lamps on the ground floor to use.
+        </div>
       <div class="video-container">
         <iframe src="https://www.youtube.com/embed/DBdiXqi-09g" allowfullscreen></iframe>
         <iframe src="https://www.youtube.com/embed/-P0qjmvO4NE" allowfullscreen></iframe>
@@ -69,7 +87,8 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRPYP3ffSiORFwfKO5mvr3kcU30ubtZ-5xKrwBNK0trvUyUObxtAO1BYQ9pResv2_jxGZBwhRxtxfS9acsrz-CSidhyOFo0YDejZqbhrP8IQJ8ebZt_kIu8FrT6WdETFrg-XxN6RiQN30/s0/5S0f1d85.png" class="trophy-img" alt="The First Line Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-the-first-line">The First Line</h3>
-    <p>On day 3 of Firestarter you'll have the crew and bank job. There are 2 ways of doing this. Loud sawing the boxes open while fending off the cops or stealth by locking down the bank by either killing or tying down all civilians while preventing them from setting off the alarm after dealing with the guards and cameras. Then you can saw open the boxes to find a picture of the Overkill Hockey Team.</p>
+    <div class="official-desc">"On day 3 of the Firestarter job, find the rare hockey poster of the OVERKILL hockey team."</div>
+    <p>Day 3 of Firestarter is a bank job, and there are two ways to approach it: loud, by sawing the deposit boxes open while fending off the cops, or stealth, by dealing with the guards and cameras before locking down the bank (killing or tying down all civilians so no one triggers the alarm). Once it's secure, saw open the boxes to find a picture of the OVERKILL hockey Team.</p>
   </div>
 </div>
 
@@ -77,7 +96,8 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKbaOcQ79bYJLBHpRFPkn7EgcW3bIycSN1V2x1XMKb9_Mx0-LnrsYUw63PVywmFlqIfWNpJB8KKZldkDJsh9NFlCXA7h0ei5Bk3M_FbjrjGkCrie3dkxiUhtlkckpejkiw4cUPofUJmnc/s0/18Se97cd4.png" class="trophy-img" alt="F in Chemistry Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-f-in-chemistry">F in Chemistry</h3>
-    <p>Simply put in a wrong ingredient. Note: Doing this before making enough meth for the trade will result in having to fight the gangsters on day 2.</p>
+    <div class="official-desc">"On day 1 of the Rat job, blow up the lab."</div>
+    <p>On Rats Day 1, purposely put in the wrong ingredient. If Bain takes a long pause, it's the wrong one. Note: Doing this before making enough meth for the trade will result in having to fight the gangsters on day 2.</p>
   </div>
 </div>
 
@@ -85,7 +105,8 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQD8z1HDUEQB8UQ0s2jwi6PRhnbDdmjGOqFGeJplTaqQxczvXc6XDICFlruVngaCrsoVTEEa3zX_jsTZ1tSZO8oafmcsu_itU3yOiw_jB7AFG2aDuaaZ8XygSSWiQUoP10GC_xPP8dAxM/s0/4S3cad87.png" class="trophy-img" alt="Caribbean Pirate Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-caribbean-pirate">Caribbean Pirate</h3>
-    <p>This one is a little buggy. Cook at least 4 bags on Day 1. On Day 2 deliver the meth, find the info and your payment. Kill the guards, steal the info and secure the payment. Then steal back the meth.</p>
+    <div class="official-desc">"On day 2 of the Rat job, bring additional meth bags to the trade, but steal your payment instead."</div>
+    <p>Cook at least 4 bags on Day 1. On Day 2, deliver the meth and wait for the safe location to be revealed. Kill the guards, steal the info and secure the payment before it gets burned, then steal the meth and escape. The guards are buggy and may become hostile unprovoked before the safe is revealed; if this happens you must restart the day. Note: You can only restart from the menu when playing solo offline.</p>
   </div>
 </div>
 
@@ -93,16 +114,18 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDaQ_ZZM1UjFLngaa-SbXkjxE8Z7fIu4JQoDwzFCCrvrUF6mKwrgBZmocN3nVtmzrYK9Qgw3lfGwCAzMHCUg4w8BWMWNt4LAq-eIgMdHDfEun9OuBrRikWcx65GJj-SQV3GdIj7kOunak/s0/8Sbad6de.png" class="trophy-img" alt="Short Fuse Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-short-fuse">Short Fuse</h3>
-    <p>You'll need at least 3 people with fast hands perk. I recommend 4 players, as this must be done quickly. On day 3 of Rats, you must get 7 bags off the bus without defusing the C4. Bag the cash and toss it out a nearby door and grab another as quick as possible. I believe they still count after the bus is on fire but it's easy to get downed doing it this way.</p>
+    <div class="official-desc">"On day 3 of the Rat job, get away with 7 bags without defusing any bombs."</div>
+    <p>You'll need at least 3 people with fast hands perk. I recommend 4 players, as this must be done quickly, because of the inevitable fire. On day 3 of Rats, you must get 7 bags off the bus without defusing the C4. Bag the cash and toss it out a nearby door and grab another as quick as possible. I believe they still count after the bus is on fire, but it's easy to get downed doing it this way.</p>
   </div>
 </div>
 
-<div class="category-section">
+<div class="media-container">
   <div class="trophy" data-name="Painting Yourself into a Corner">
     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDlXA7etgQtUo177NT1T3O-qZHSFbs55ElgHOgTrBTxqeq99zZB4ye5bpnb1r1mDDuq79BXQeLdZCA7DlrKTB6vviC6z91LEm4NauUOAP__7n_qniabX5W1gmDbFgKthXoHurVzlSnXZM/s0/9S9e34ed.png" class="trophy-img" alt="Painting Yourself into a Corner Trophy" />
     <div class="trophy-desc">
       <h3 id="pd2-ps3-painting-yourself-into-a-corner">Painting Yourself into a Corner</h3>
-      <p>This requires stealth. The amount of paintings can range from 4-9. The paintings you want have a red sticker on them. If you're having trouble, keep restarting until there are only 4 paintings.</p>
+      <div class="official-desc">"On day 1 of the Framing Frame job, steal all sold paintings without being seen."</div>
+      <p>This requires stealth. The amount of paintings can range from 4-9. The paintings you want have a red sticker on them. If you're having trouble, keep restarting until there are only 4 paintings. Note: You can only restart from the menu when playing solo offline.</p>
       <div class="video-container">
         <iframe src="https://www.youtube.com/embed/1QFPGcQE3wA" allowfullscreen></iframe>
       </div>
@@ -114,7 +137,8 @@
   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiadWIJmGTUXpKE3F9R6BQyAsFvAi22ZrT-pYDg9kfjjWgXMCfFP31XU4ez1r_ivwEj6sQGuQMZUQn_EZmIH0qLM47aNFqxhUoeVq1SgaSOPuBr-VeGDymp4mmuYGD0TP31J7jpcuEhKvo/s0/10Sab3e3b.png" class="trophy-img" alt="Big Deal Trophy" />
   <div class="trophy-desc">
     <h3 id="pd2-ps3-big-deal">Big Deal</h3>
-    <p>This is an RNG trophy and will require a lot of restarts. I recommend going loud and bring a saw. At the start of the heist run through all the rooms and count how many paintings there are, if there are less than 9, restart and try again. The paintings you want have a red sticker on them. Do this on normal.</p>
+    <div class="official-desc">"On day 2 of the Framing Frame job, trade 9 paintings."</div>
+    <p>This is an RNG trophy and will require a lot of restarts on day 1. I recommend going loud and bring a saw. At the start of the heist run through all the rooms and count how many paintings there are, if there are less than 9, restart and try again. The paintings you want have a red sticker on them. Do this on normal. Note: You can only restart from the menu when playing solo offline.</p>
   </div>
 </div>
 
@@ -123,6 +147,7 @@
     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivmmWeGggex2Bjueo1L0rGAW_2T4Qo4qDHSKWkvAFC6XpmUNk3x52po1TslDmpbm6vQ9BmvYylvEodXk-1bqeYEP5PytrgAr98nFqViCI0jjaxQkdPS8pWsYCq9Xz2b5zJt7L-z98mt3o/s0/11Sa42783.png" class="trophy-img" alt="I Wasn't Even There! Trophy" />
     <div class="trophy-desc">
       <h3 id="pd2-ps3-i-wasnt-even-there">I Wasn't Even There!</h3>
+      <div class="official-desc">"On day 3 of the Framing Frame job"</div>
       <div class="video-container">
         <iframe src="https://www.youtube.com/embed/hT-p75Lkx68" allowfullscreen></iframe>
       </div>
@@ -167,23 +192,23 @@
     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1mkmAFiOuMZC2q6MARpE2_Cs8YV87XakTla-1rh1jl9X2cqWahsS48ZikDAQVGH0VFNmNLEfXhcM5CmiCsHm_oJ8r-jXEBfP79FSxeU7TBmAi9VG9YlZr0pa-kgcyAJxXA-y3-ep9jkNQW0Pq0LGoFyVGjODok55n3lI76jVhXU0r0Xn037qP-ULmaS4/s1600/590f3d72-df64-45b5-ad37-0d10e329c38b.png" class="trophy-img" alt="Doctor Fantastic Trophy" />
     <div class="trophy-desc">
       <h3 id="pd2-ps3-doctor-fantastic">Doctor Fantastic</h3>
-      <p>After you go down in the lab to search the correct engine you'll have to search for 3 things which can be in the lab or in the house.</p>
+      <p>Once you head down into the lab to find the correct engine, you'll need to search for 3 clues that can spawn either in the lab or upstairs in the house.</p>
       <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5n2svLOaELt7kVkvLHirrsrsD0BnXCdLa1QudsiQ9HhWaYP5SQ_609nKicuzotX24loNAmObYeZPykOBmE79Y4aTcoR8kskuITuKrkMyrIYhhg9AUXfpzZqxOUNqkjGWZ6F83ZQIUlj4/s0/042146.jpg" alt="Big Oil Clipboard" width="200" height="257" />
       <ul>
-        <li>A clipboard that tells you which gas element it is. The clipboard will look like this and will say Helium, Nitrogen or Deuterium. In the lab there's a white board that tells you the color of that specific gas canister.</li>
-        <li>Another clipboard that tells you how many nozzles it has. This one is rather easy, on the clipboard it will say 1xH, 2xH or 3xH on the bottom. If it says 1xH it means it has 1 nozzle going to the gas canister. 2xH has 2 nozzles and 3xH three.</li>
-        <li>The Computer with a green graph (this one is always in the lab.) In the top right corner it will say a psi number, with an &lt; or &gt;.</li>
+        <li>A clipboard that tells you which gas element it is. The clipboard will look like this and say Helium, Nitrogen or Deuterium. In the lab, there's a whiteboard that tells you the color of that specific gas canister.</li>
+        <li>Another clipboard that tells you how many nozzles it has. On the clipboard, it will say 1xH, 2xH or 3xH on the bottom. If it says 1xH, it means it has 1 nozzle going to the gas canister. 2xH has 2 nozzles and 3xH has 3.</li>
+        <li>The computer with a green graph is always in the lab. In the top-right corner, it will say a psi number with a &lt; or &gt;.</li>
       </ul>
 
       <p>
-        &gt; 5812 = bar above or equal to 401 <br />
-        &lt; 5812 = bar below or equal to 401 <br />
-        &gt; 5783 = bar above or equal to 399 <br />
-        &lt; 5783 = bar below or equal to 399
+        &gt; 5812 = bar greater than or equal to 401 <br />
+        &lt; 5812 = bar less than or equal to 401 <br />
+        &gt; 5783 = bar greater than or equal to 399 <br />
+        &lt; 5783 = bar less than or equal to 399
       </p>
 
       <p>
-        You can find a barometer on the engines, now last step is to figure out which engine it is. <br />
+        You can find a barometer on the engines. The last step is to figure out which engine is correct. <br />
         You can use <a href="https://payday2skills.ru/bigoil.html" target="_blank" rel="noopener noreferrer">Big Oil Calculator</a> to help you narrow it down if you find the clues.
       </p>
     </div>
