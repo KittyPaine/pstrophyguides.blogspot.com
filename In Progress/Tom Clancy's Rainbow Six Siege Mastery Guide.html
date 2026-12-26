@@ -1,14 +1,41 @@
 <style>
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background-color: #0b0e13;
+    overflow: hidden;
+  }
+
+  body {
+    background-image: linear-gradient(180deg, rgba(9, 12, 17, 0.08) 0%, rgba(9, 12, 17, 0.32) 30%, rgba(9, 12, 17, 0.45) 100%), url("../../r6_background.webp");
+    background-position:
+      center top,
+      center top;
+    background-size: cover, cover;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    color: #e2e6eb;
+  }
+
   .operator-mastery {
-    --om-bg: #101318;
-    --om-panel: #171c24;
-    --om-panel-raised: #202733;
-    --om-border: #39414d;
+    --om-bg: rgba(16, 19, 24, 0.62);
+    --om-panel: rgba(23, 28, 36, 0.72);
+    --om-panel-raised: rgba(32, 39, 51, 0.84);
+    --om-border: rgba(183, 192, 203, 0.28);
     --om-text: #e2e6eb;
-    --om-muted: #b7c0cb;
+    --om-muted: #c6ced8;
     --om-gold: #e2bd70;
     --om-attack: #ff9ca2;
     --om-defense: #9ecaff;
+    /* Preview knob: bump the 3rd argument (14rem) to push tabs lower on wide viewports */
+    --om-header-clearance: clamp(9rem, 30vw, 14rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    padding: calc(max(0.25rem, env(safe-area-inset-top)) + var(--om-header-clearance)) max(0.85rem, env(safe-area-inset-right)) max(0.85rem, env(safe-area-inset-bottom)) max(0.85rem, env(safe-area-inset-left));
     color: var(--om-text);
     line-height: 1.65;
   }
@@ -19,24 +46,34 @@
     box-sizing: border-box;
   }
 
+  /* Defunct: title/logo lives in the background */
   .operator-mastery .om-title {
-    margin: 0 0 1rem;
-    color: var(--om-text);
+    display: none;
   }
 
+  /* Static top button bar */
   .operator-mastery .om-tabs {
+    position: relative;
+    z-index: 100;
+    flex: 0 0 auto;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin: 1.25rem 0;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem;
+    border: 1px solid var(--om-border);
+    border-radius: 0.55rem;
+    background: rgba(11, 14, 19, 0.88);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
   }
 
   .operator-mastery .om-tab {
-    min-height: 3rem;
-    padding: 0.65rem 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.6rem;
     border: 1px solid var(--om-border);
     border-radius: 0.45rem;
-    background: var(--om-panel);
+    background: rgba(23, 28, 36, 0.9);
     color: var(--om-text);
     font: inherit;
     font-weight: 700;
@@ -55,37 +92,45 @@
 
   .operator-mastery .om-tab[aria-selected="true"] {
     border-color: var(--om-gold);
-    background: #29251c;
+    background: rgba(41, 37, 28, 0.95);
     color: #f3d994;
   }
 
   .operator-mastery .om-tab--attackers {
-    border-color: #8f3840;
+    border-color: rgba(227, 75, 85, 0.6);
     color: var(--om-attack);
   }
 
   .operator-mastery .om-tab--attackers[aria-selected="true"] {
     border-color: #e34b55;
-    background: #421d23;
+    background: rgba(66, 29, 35, 0.95);
     color: #ffb2b7;
   }
 
   .operator-mastery .om-tab--defenders {
-    border-color: #32649b;
+    border-color: rgba(67, 143, 224, 0.6);
     color: var(--om-defense);
   }
 
   .operator-mastery .om-tab--defenders[aria-selected="true"] {
     border-color: #438fe0;
-    background: #172c43;
+    background: rgba(23, 44, 67, 0.95);
     color: #b9d9ff;
   }
 
+  /* Only the body/panel scrolls */
   .operator-mastery .om-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     padding: clamp(1rem, 3vw, 1.5rem);
     border: 1px solid var(--om-border);
     border-radius: 0.6rem;
     background: var(--om-bg);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
   }
 
   .operator-mastery .om-panel[hidden] {
@@ -212,7 +257,7 @@
     padding: 0.8rem 1rem;
     border: 1px solid var(--om-border);
     border-radius: 0.4rem;
-    background: #12171e;
+    background: rgba(18, 23, 30, 0.76);
   }
 
   .operator-mastery .op-loadout h5 {
@@ -237,8 +282,37 @@
   }
 
   @media (max-width: 560px) {
+    body {
+      background-image: linear-gradient(180deg, rgba(9, 12, 17, 0.08) 0%, rgba(9, 12, 17, 0.32) 30%, rgba(9, 12, 17, 0.45) 100%), url("../../r6_background_mobile.webp");
+      background-size: cover, cover;
+      background-position:
+        center top,
+        center top;
+    }
+
+    .operator-mastery {
+      /* Mobile/APK knob: tune this once r6_background_mobile.webp clearance feels right */
+      --om-header-clearance: clamp(8.5rem, 36vw, 13rem);
+    }
+
     .operator-mastery .om-tabs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 100%;
+      width: 100%;
+      margin-inline: auto;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+      padding: 0.3rem;
+    }
+
+    .operator-mastery .om-tab {
+      min-height: 2.1rem;
+      padding: 0.32rem 0.28rem;
+      font-size: clamp(0.68rem, 2.1vw, 0.8rem);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .operator-mastery .op-header {
@@ -252,8 +326,6 @@
 </style>
 
 <div class="operator-mastery" id="operator-mastery">
-  <h1 class="om-title">Rainbow Six Siege Operator Mastery Guide</h1>
-
   <div class="om-tabs" role="tablist" aria-label="Operator Mastery Guide sections">
     <button class="om-tab" id="om-tab-start" type="button" role="tab" aria-controls="om-panel-start" aria-selected="true" tabindex="0">Start Here</button>
     <button class="om-tab" id="om-tab-glossary" type="button" role="tab" aria-controls="om-panel-glossary" aria-selected="false" tabindex="-1">Roles &amp; Glossary</button>
@@ -266,6 +338,7 @@
   <section class="om-panel" id="om-panel-start" role="tabpanel" aria-labelledby="om-tab-start" tabindex="0">
     <h2>Start Here</h2>
     <p>Use this as a flexible starting path, not a set of mandatory rules. Adjust recommendations to your comfort and the operators you enjoy playing.</p>
+    <p class="om-callout"><strong>Pace yourself:</strong> Siege has a steep learning curve, and toxic voice chat makes it harder. If people are yelling instead of helping, muting is fine while you learn the basics.</p>
 
     <section class="om-section">
       <h3>Recommended Attachments</h3>
@@ -341,12 +414,20 @@
         <p>Tools that impair vision, movement, or effectiveness to control an area or slow a push. CC is also an Ubisoft operator-select label.</p>
       </details>
       <details>
+        <summary>Collapse</summary>
+        <p>Roamers or lurkers rotating back toward OBJ or the main fight as pressure builds. Stubbornly refusing to collapse when anchors are outnumbered can leave site exposed to a split push.</p>
+      </details>
+      <details>
         <summary>Crossfire</summary>
-        <p>Two or more players covering different angles on the same area so an opponent cannot safely challenge one without being exposed to another.</p>
+        <p>Two or more players covering different angles on the same area—ideally from separate rooms or lanes—so an opponent cannot safely challenge one without being exposed to another. Contrast this with stacking the exact same sightline.</p>
+      </details>
+      <details>
+        <summary>Default Breach</summary>
+        <p>The most common reinforced wall or hatch attackers look to open on a bomb site (for example, Command Center connected to IT on Nighthaven Labs). Because everyone expects it, it usually needs early wall denial.</p>
       </details>
       <details>
         <summary>EMP (Electromagnetic Pulse)</summary>
-        <p>An effect that disrupts electronic gadgets within its range, including Bandit Batteries, Kaid Electroclaws, Kapkan Traps, and Alibi Prismas. It can also temporarily remove the aiming reticle from an operator's optic if they are caught in the blast radius.</p>
+        <p>An effect that disrupts electronic gadgets within its range, including Bandit Batteries, Kaid Electroclaws, Kapkan Traps, and Alibi Prismas. It can also temporarily remove the aiming reticle from an operator's optic if they are caught in the blast radius. Commonly paired with a hard breacher to open a wall, after which players can split rather than both holding the breach.</p>
       </details>
       <details>
         <summary>Entry Fragger / Front Line</summary>
@@ -358,7 +439,7 @@
       </details>
       <details>
         <summary>Hard Breach</summary>
-        <p>Opening reinforced walls or hatches to create new entry points and pressure defenders.</p>
+        <p>Opening reinforced walls or hatches to create new entry points and pressure defenders. Opening the wall is utility work—you do not always have to stay locked on that same sightline afterward if a pivot or split fits better.</p>
       </details>
       <details>
         <summary>Intel</summary>
@@ -367,6 +448,14 @@
       <details>
         <summary>Intel Denial</summary>
         <p>Preventing opponents from gathering or using information, such as by disabling cameras or interfering with drones.</p>
+      </details>
+      <details>
+        <summary>L / J / Shapes (Callouts)</summary>
+        <p>Shorthand room or corner names based on how the geometry looks on a floor plan—similar to <strong>90</strong>. Always check which room someone means on that specific map before rotating blind.</p>
+      </details>
+      <details>
+        <summary>Lane Read / Pattern Callout</summary>
+        <p>Noticing the repeated rooms or timings an opponent favors (such as Connector to Electrical pressure) and calling that habit early—either to match the timing yourself or hand a pre-aimed angle to a mechanically stronger teammate.</p>
       </details>
       <details>
         <summary>Last Known Position</summary>
@@ -378,11 +467,31 @@
       </details>
       <details>
         <summary>Map Control</summary>
-        <p>Control of rooms and routes that let a team move safely, deny rotations, and apply pressure.</p>
+        <p>Control of rooms and routes that let a team move safely, deny rotations, and apply pressure. In practice, it builds from adjacent-room awareness rather than memorizing one rigid pro setup.</p>
       </details>
       <details>
         <summary>OBJ</summary>
         <p>Short for objective: the bomb site or area the team must attack or defend.</p>
+      </details>
+      <details>
+        <summary>One-Way Angle / Asymmetric Sightline</summary>
+        <p>A spot where one player appears to have a clear view while the opponent's view is blocked or harder to read—often due to elevation, cracks, or lighting. Useful for situational punishes (like a Kafe 3F skylight hold), but rarely permanent because defenders can shift, flank, or contest from another angle.</p>
+      </details>
+      <details>
+        <summary>Peeker's Advantage</summary>
+        <p>The timing edge a moving player can gain when clearing an angle, which is one reason stubbornly forcing a predictable meta breach into pre-aimed defender holds can backfire.</p>
+      </details>
+      <details>
+        <summary>Pinch</summary>
+        <p>Coordinating pressure from two or more connected directions at once so defenders cannot watch every entrance simultaneously.</p>
+      </details>
+      <details>
+        <summary>Pixel / Pixel Angle</summary>
+        <p>A razor-thin sliver of sight between cover, furniture, or debris. High reward if you hold it first, easy to miss if you aren't expecting it, and risky if you get swung by someone with better timing.</p>
+      </details>
+      <details>
+        <summary>Pixel Peek</summary>
+        <p>A quick, tight peek across a narrow sliver of sight to gather info or contest a holder without exposing your full body. Useful for checking lanes safely, though predictable timing or pre-aimed defenders can still punish it.</p>
       </details>
       <details>
         <summary>Plant</summary>
@@ -393,8 +502,24 @@
         <p>A position that provides a strong view or control over important routes while limiting exposure.</p>
       </details>
       <details>
+        <summary>Red Ping</summary>
+        <p>A ping that identifies an opponent's location when the game's spotting rules allow it.</p>
+      </details>
+      <details>
+        <summary>RFF</summary>
+        <p>Reverse Friendly Fire, a system that penalizes friendly fire to discourage harmful team damage.</p>
+      </details>
+      <details>
         <summary>Roam / Roamer</summary>
         <p>A defender playing away from site to gather information, threaten attackers, and consume their time before returning or taking a fight.</p>
+      </details>
+      <details>
+        <summary>Rotate / Rotate Hole</summary>
+        <p>A movement path or opened wall/hatch connecting rooms for flanks, retakes, or site flow. Every rotate is a trade-off—if nobody owns the sightline (like a questionable hole into stairs), it can become a free death that costs the round.</p>
+      </details>
+      <details>
+        <summary>Run-out</summary>
+        <p>When a defender exits the building outside to catch attackers off guard—often around windows, balconies, or roof approaches like skylights and hatches.</p>
       </details>
       <details>
         <summary>Shallow Roam / Deep Roam</summary>
@@ -403,6 +528,26 @@
       <details>
         <summary>Soft Breach</summary>
         <p>Opening destructible, unreinforced surfaces to create lines of sight, routes, or vertical pressure.</p>
+      </details>
+      <details>
+        <summary>Spawnpeek</summary>
+        <p>An early defender angle aimed at attacker spawn lanes or initial approach paths right as the round begins. Respecting the first few seconds saves free deaths.</p>
+      </details>
+      <details>
+        <summary>Split Pressure</summary>
+        <p>Dividing attackers across adjacent rooms after opening space—for example, after Exterior Armory Balcony on Border, one player pressures Armory while the other pivots to Archives—to divide defender attention and increase win odds even in duo queue.</p>
+      </details>
+      <details>
+        <summary>Stacking / Lane Stacking</summary>
+        <p>Putting multiple teammates on the exact same narrow angle or lane. It reduces crossfire coverage, invites accidental TKs, and lets defenders trade or punish everyone at once.</p>
+      </details>
+      <details>
+        <summary>Swing</summary>
+        <p>Aggressively peeking an angle or doorway to contest a holder, ideally timed with a teammate's callout or pressure from another lane.</p>
+      </details>
+      <details>
+        <summary>Trade / Trade Kill</summary>
+        <p>Eliminating an opponent immediately after they eliminate a teammate, so the team does not lose the engagement without a response.</p>
       </details>
       <details>
         <summary>Utility</summary>
@@ -421,20 +566,12 @@
         <p>Pressuring players or utility through destructible floors or ceilings from another level.</p>
       </details>
       <details>
+        <summary>Wall Denial</summary>
+        <p>Gadgets or holds meant to stop hard breachers from opening key reinforced walls—essential on default breach connections when defenders want to slow a fast site take.</p>
+      </details>
+      <details>
         <summary>Yellow Ping</summary>
         <p>A contextual ping that marks a location for teammates without necessarily identifying an opponent.</p>
-      </details>
-      <details>
-        <summary>Red Ping</summary>
-        <p>A ping that identifies an opponent's location when the game's spotting rules allow it.</p>
-      </details>
-      <details>
-        <summary>RFF</summary>
-        <p>Reverse Friendly Fire, a system that penalizes friendly fire to discourage harmful team damage.</p>
-      </details>
-      <details>
-        <summary>Trade / Trade Kill</summary>
-        <p>Eliminating an opponent immediately after they eliminate a teammate, so the team does not lose the engagement without a response.</p>
       </details>
     </div>
   </section>
@@ -484,35 +621,46 @@
     <details class="om-section">
       <summary><strong>Map Name</strong></summary>
 
-      <section>
+      <section class="om-site">
         <h3>Bomb Site: In-Game Site Name</h3>
         <p><strong>Common name or aliases:</strong> [Add aliases, if any.]</p>
 
-        <h4>Adjacent Rooms and Callouts</h4>
+        <h4>Adjacent Rooms / Hallways</h4>
         <ul class="om-list-tight">
-          <li><strong>In-game room name:</strong> [Common callout or clarification.]</li>
-          <li><strong>In-game room name:</strong> [Common callout or clarification.]</li>
+          <li><strong>In-game room or hallway:</strong> [Common callout or clarification.]</li>
+          <li><strong>In-game room or hallway:</strong> [Common callout or clarification.]</li>
         </ul>
 
-        <h4>High-Traffic Areas</h4>
+        <h4>Common Pushes / Pressure Points / Default Breach</h4>
         <ul class="om-list-tight">
-          <li><strong>Area or callout:</strong> [Why it matters or how it is commonly used.]</li>
-          <li><strong>Area or callout:</strong> [Why it matters or how it is commonly used.]</li>
+          <li><strong>Default breach / wall denial:</strong> [Key walls, hatches, or denial targets.]</li>
+          <li><strong>Pressure lanes &amp; vertical:</strong> [Recurring pushes, connectors, floor/ceiling play.]</li>
+        </ul>
+
+        <h4>Best Attack Pushes</h4>
+        <ul class="om-list-tight">
+          <li><strong>Primary push:</strong> [Why this angle/route works and what utility it needs.]</li>
+          <li><strong>Secondary / split option:</strong> [Flank, pinch, or post-plant pressure.]</li>
         </ul>
       </section>
 
-      <section>
+      <section class="om-site">
         <h3>Bomb Site: Another In-Game Site Name</h3>
         <p><strong>Common name or aliases:</strong> [Add aliases, if any.]</p>
 
-        <h4>Adjacent Rooms and Callouts</h4>
+        <h4>Adjacent Rooms / Hallways</h4>
         <ul class="om-list-tight">
-          <li><strong>In-game room name:</strong> [Common callout or clarification.]</li>
+          <li><strong>In-game room or hallway:</strong> [Common callout or clarification.]</li>
         </ul>
 
-        <h4>High-Traffic Areas</h4>
+        <h4>Common Pushes / Pressure Points / Default Breach</h4>
         <ul class="om-list-tight">
-          <li><strong>Area or callout:</strong> [Why it matters or how it is commonly used.]</li>
+          <li><strong>Default breach / wall denial:</strong> [Key walls, hatches, or denial targets.]</li>
+        </ul>
+
+        <h4>Best Attack Pushes</h4>
+        <ul class="om-list-tight">
+          <li><strong>Primary push:</strong> [Why this angle/route works and what utility it needs.]</li>
         </ul>
       </section>
     </details>
