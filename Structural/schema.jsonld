@@ -12,9 +12,9 @@
       "jobTitle": "Technical Content Engineer",
       "description": "Dedicated to optimizing user experience through high-precision documentation.",
       "sameAs": [
-        "https://truetrophies.com",
-        "https://github.com",
-        "https://x.com"
+        "https://www.truetrophies.com/gamer/Kitty_Paine",
+        "https://github.com/KittyPaine",
+        "https://x.com/Kitty_PaineDev"
       ]
     }
   }
@@ -22,7 +22,7 @@
 </b:if>
 
 <!-- 2. MASTER ARCHIVE INDEX: Directory Target for Crawlers -->
-<b:if cond='data:blog.url == "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
+<b:if cond='data:view.url.canonical == "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
   <script type='application/ld+json'>
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
 </b:if>
 
 <!-- 3. INDIVIDUAL POSTS: Automates Article Content & Category Breadcrumbs -->
-<b:if cond='data:view.isPost and data:blog.url != "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
+<b:if cond='data:view.isPost and data:view.url.canonical != "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
   <script type='application/ld+json'>
   [
     {
@@ -56,9 +56,9 @@
         "name": "Kitty_Paine",
         "url": "<b:eval expr='data:blog.homepageUrl.canonical'/>",
         "sameAs": [
-          "https://truetrophies.com",
-          "https://github.com",
-          "https://x.com"
+          "https://www.truetrophies.com/gamer/Kitty_Paine",
+          "https://github.com/KittyPaine",
+          "https://x.com/Kitty_PaineDev"
         ]
       },
       "publisher": {
