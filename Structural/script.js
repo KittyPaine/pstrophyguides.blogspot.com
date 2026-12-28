@@ -158,19 +158,7 @@ document.addEventListener("click", function (event) {
   }
 });
 
-// 2. SEO Post Title Heading Fix (h3.post-title -> h1.post-title)
-// What it does: Instantly transforms Blogger's default h3 post headlines into semantic h1 tags on page load while preserving existing CSS classes and styling.
-document.addEventListener("DOMContentLoaded", function () {
-  var postTitles = document.querySelectorAll("h3.post-title");
-  postTitles.forEach(function (oldH3) {
-    var h1 = document.createElement("h1");
-    h1.className = oldH3.className;
-    h1.innerHTML = oldH3.innerHTML;
-    oldH3.parentNode.replaceChild(h1, oldH3);
-  });
-});
-
-// 3. Mobile Desktop Viewport Override (1360px @ 0.28 Scale)
+// 2. Mobile Desktop Viewport Override (1360px @ 0.28 Scale)
 // What it does: Removes Blogger's hardcoded width=1100 mobile viewport tag and forces mobile browsers to render the full 1360px desktop layout zoomed out to 28% by default while keeping pinch-to-zoom enabled.
 document.querySelectorAll('meta[name="viewport"]').forEach(function (tag) {
   tag.remove();
@@ -180,14 +168,14 @@ meta.name = "viewport";
 meta.content = "width=1360, initial-scale=0.28, maximum-scale=5.0, user-scalable=yes";
 document.head.appendChild(meta);
 
-// 4. Canonical URL Hygiene (?m=1 Parameter Stripper)
+// 3. Canonical URL Hygiene (?m=1 Parameter Stripper)
 // What it does: Silently strips Blogger's ?m=1 / &m=1 mobile redirect parameter from the browser address bar via history.replaceState without reloading the page.
 if (window.location.search.indexOf("m=1") > -1) {
   let cleanUrl = window.location.href.replace("?m=1", "").replace("&m=1", "");
   window.history.replaceState(null, null, cleanUrl);
 }
 
-// 5. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
+// 4. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
 // What it does: Populates #auto-reference-list dynamically with italic Missable/Glitchy tags and sets #trophySearch when a trophy item is clicked.
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("auto-reference-list");
@@ -358,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// 6. Mobile Device Class Detection (.is-mobile-view)
+// 5. Mobile Device Class Detection (.is-mobile-view)
 // What it does: Detects mobile devices via User-Agent or touch/screen width when desktop mode is active and adds .is-mobile-view to <html> for scoped mobile CSS overrides.
 (function () {
   var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);

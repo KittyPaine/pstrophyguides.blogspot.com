@@ -11,10 +11,11 @@
       "name": "Kitty_Paine",
       "jobTitle": "Technical Content Engineer",
       "description": "Dedicated to optimizing user experience through high-precision documentation.",
+      "url": "<b:eval expr='data:blog.homepageUrl.canonical'/>",
       "sameAs": [
-        "https://www.truetrophies.com/gamer/Kitty_Paine",
-        "https://github.com/KittyPaine",
-        "https://x.com/Kitty_PaineDev"
+        "https://truetrophies.com",
+        "https://github.com",
+        "https://x.com"
       ]
     }
   }
@@ -22,14 +23,19 @@
 </b:if>
 
 <!-- 2. MASTER ARCHIVE INDEX: Directory Target for Crawlers -->
-<b:if cond='data:view.url.canonical == "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
+<b:if cond='data:view.url.canonical == "https://blogspot.com"'>
   <script type='application/ld+json'>
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Kitty_Paine's Trophy Guides Master List",
     "description": "Alphabetical directory hub for high-precision live-service gaming guides and technical documentation portfolios.",
-    "url": "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html",
+    "url": "https://blogspot.com",
+    "author": {
+      "@type": "Person",
+      "name": "Kitty_Paine",
+      "url": "<b:eval expr='data:blog.homepageUrl.canonical'/>"
+    },
     "about": {
       "@type": "CreativeWorkSeries",
       "name": "Video Game Achievement Documentation Ecosystem"
@@ -39,14 +45,15 @@
 </b:if>
 
 <!-- 3. INDIVIDUAL POSTS: Automates Article Content & Category Breadcrumbs -->
-<b:if cond='data:view.isPost and data:view.url.canonical != "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"'>
+<b:if cond='data:view.isPost and data:view.url.canonical != "https://blogspot.com"'>
   <script type='application/ld+json'>
   [
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "<b:eval expr='data:view.title.escaped'/>",
-      "description": "High-precision live-service tactical documentation baseline.",
+      "description": "<b:eval expr='data:view.description ? data:view.description.escaped : data:view.title.escaped'/>",
+      "image": "<b:eval expr='data:view.featuredImage'/>",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "<b:eval expr='data:view.url.canonical'/>"
@@ -56,9 +63,9 @@
         "name": "Kitty_Paine",
         "url": "<b:eval expr='data:blog.homepageUrl.canonical'/>",
         "sameAs": [
-          "https://www.truetrophies.com/gamer/Kitty_Paine",
-          "https://github.com/KittyPaine",
-          "https://x.com/Kitty_PaineDev"
+          "https://truetrophies.com",
+          "https://github.com",
+          "https://x.com"
         ]
       },
       "publisher": {
@@ -84,7 +91,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Guides Hub",
-          "item": "https://pstrophyguides.blogspot.com/2026/06/trophy-guides-master-list.html"
+          "item": "https://blogspot.com"
         },
         {
           "@type": "ListItem",
