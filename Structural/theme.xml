@@ -2,6 +2,13 @@
 <!DOCTYPE html>
 <html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
+    <script async='async' src='https://www.googletagmanager.com/gtm.js?id=GTM-PKRB2HSQ'/>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag(&#39;js&#39;, new Date());
+    </script>
+
     <b:include data='blog' name='all-head-content'/>
     <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
     <title><data:blog.pageTitle/></title>
