@@ -44,7 +44,7 @@ function filterTrophies() {
   const dlcContainers = document.querySelectorAll(".dlc-container");
   const matchingGroups = new Set();
 
-  // 1. Evaluate DLC Containers (Group name or Paid/Free status)
+  // 1a. Evaluate DLC Containers (Group name or Paid/Free status)
   for (const container of dlcContainers) {
     const group = (container.dataset.group || "").toLowerCase().trim();
     const paidStatus = container.dataset.paid;
@@ -55,7 +55,7 @@ function filterTrophies() {
     if (containerMatches && group) matchingGroups.add(group);
   }
 
-  // 2. Process ALL individual trophies across the page (Base game & inside DLC containers)
+  // 1b. Process ALL individual trophies across the page (Base game & inside DLC containers)
   for (const trophy of document.querySelectorAll(".trophy, .dlc-trophy")) {
     const name = (trophy.dataset.name || "").toLowerCase();
     const parentContainer = trophy.closest(".dlc-container");
@@ -79,7 +79,7 @@ function filterTrophies() {
     trophy.style.setProperty("display", matches ? "flex" : "none", "important");
   }
 
-  // 3. DLC Container & Overview visibility clean-up
+  // 1c. DLC Container & Overview visibility clean-up
   for (const container of dlcContainers) {
     const hasVisibleChild = container.querySelector(".trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
     const group = (container.dataset.group || "").toLowerCase().trim();
@@ -105,7 +105,7 @@ function filterTrophies() {
     }
   }
 
-  // 4. Category Section (.media-container) containment check
+  // 1d. Media Container (.media-container) containment check
   for (const section of document.querySelectorAll(".media-container")) {
     const hasVisibleContent = section.querySelector(".dlc-container:not(.is-hidden), .trophy:not(.is-hidden), .dlc-trophy:not(.is-hidden)");
 
@@ -168,14 +168,7 @@ meta.name = "viewport";
 meta.content = "width=1360, initial-scale=0.28, maximum-scale=5.0, user-scalable=yes";
 document.head.appendChild(meta);
 
-// 3. Canonical URL Hygiene (?m=1 Parameter Stripper)
-// What it does: Silently strips Blogger's ?m=1 / &m=1 mobile redirect parameter from the browser address bar via history.replaceState without reloading the page.
-if (window.location.search.indexOf("m=1") > -1) {
-  let cleanUrl = window.location.href.replace("?m=1", "").replace("&m=1", "");
-  window.history.replaceState(null, null, cleanUrl);
-}
-
-// 4. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
+// 3. Auto-Generated Trophy & DLC Reference Index + Click-to-Filter
 // What it does: Populates #auto-reference-list dynamically with italic Missable/Glitchy tags and sets #trophySearch when a trophy item is clicked.
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("auto-reference-list");
@@ -284,16 +277,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 1. Base-game trophies outside sub-header sections and outside .dlc-container
+  // 3a. Base-game trophies outside sub-header sections and outside .dlc-container
   const ungroupedBaseTrophies = Array.from(document.querySelectorAll("h3[id]")).filter((h3) => !h3.closest(".dlc-container") && !groupedHeadings.has(h3));
   appendGroup("Platinum / Base Game", ungroupedBaseTrophies);
 
-  // 2. Sub-sections (e.g., Survivor Trophies, Survivor Adepts, Killer Trophies, Killer Adepts, Misc. Trophies)
+  // 3b. Sub-sections (e.g., Survivor Trophies, Survivor Adepts, Killer Trophies, Killer Adepts, Misc. Trophies)
   subSectionGroups.forEach(({ title, trophies }) => {
     appendGroup(title, trophies);
   });
 
-  // 3. DLC containers
+  // 3c. DLC containers
   const dlcSections = document.querySelectorAll(".dlc-container");
   dlcSections.forEach((section) => {
     const dlcHeadingEl = section.querySelector(".dlc-heading");
@@ -303,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     appendGroup(dlcName, dlcTrophies);
   });
 
-  // 4. Click-to-Filter & Keyboard-to-Filter from the reference index
+  // 3d. Click-to-Filter & Keyboard-to-Filter from the reference index
   const searchInput = document.getElementById("trophySearch");
   if (!searchInput) return;
 
@@ -346,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// 5. Mobile Device Class Detection (.is-mobile-view)
+// 4. Mobile Device Class Detection (.is-mobile-view)
 // What it does: Detects mobile devices via User-Agent or touch/screen width when desktop mode is active and adds .is-mobile-view to <html> for scoped mobile CSS overrides.
 (function () {
   var isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
